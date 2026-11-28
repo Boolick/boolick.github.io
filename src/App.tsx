@@ -1,0 +1,873 @@
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useTranslation } from 'react-i18next';
+import gsap from 'gsap';
+import Lenis from 'lenis';
+import { setAppLanguage, type SupportedLocale } from './i18n';
+import { initHeroCanvas } from './webgl/heroCanvas';
+import { HeroMockup, type HeroMode } from './components/HeroMockup';
+import { DeliveryVisual, ShowcaseVisual } from './components/ShowcaseVisual';
+
+type TrackId = 'b2b' | 'miniapp' | 'outsource';
+type ScopeId = 'module' | 'turnkey';
+type ThemeMode = 'dark' | 'light';
+
+const THEME_STORAGE_KEY = 'alexander_bullo_theme';
+
+function getInitialTheme(): ThemeMode {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'dark' || saved === 'light') {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors in restricted environments
+  }
+  return 'light';
+}
+
+const HERO_MODES: { id: HeroMode; dot: string }[] = [
+  { id: 'catalog', dot: '#3D5740' },
+  { id: 'miniapp', dot: '#2B5B78' },
+  { id: 'outsource', dot: '#3A3F3D' },
+];
+
+const TRACK_OPTIONS: {
+  id: TrackId;
+  visualMode: HeroMode;
+  dot: string;
+  baseFixed: number | null;
+}[] = [
+  { id: 'b2b', visualMode: 'catalog', dot: '#3D5740', baseFixed: 500 },
+  { id: 'miniapp', visualMode: 'miniapp', dot: '#2B5B78', baseFixed: 200 },
+  { id: 'outsource', visualMode: 'outsource', dot: '#3A3F3D', baseFixed: null },
+];
+
+const TELEGRAM_BASE_URL = 'https://t.me/AlexanderBullo';
+const DKMLINE_URL = 'https://dkmline.by';
+const GITHUB_URL = 'https://github.com/Boolick';
+
+function handleTabListKeyDown(
+  e: KeyboardEvent<HTMLDivElement>,
+  currentIdx: number,
+  count: number,
+  onSelect: (nextIdx: number) => void
+) {
+  let nextIdx: number | null = null;
+  if (e.key === 'ArrowRight') {
+    nextIdx = (currentIdx + 1) % count;
+  } else if (e.key === 'ArrowLeft') {
+    nextIdx = (currentIdx - 1 + count) % count;
+  } else if (e.key === 'Home') {
+    nextIdx = 0;
+  } else if (e.key === 'End') {
+    nextIdx = count - 1;
+  }
+  if (nextIdx === null) return;
+  e.preventDefault();
+  onSelect(nextIdx);
+  const tabs = e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  tabs[nextIdx]?.focus();
+}
+
+export default function App() {
+  const { t, i18n } = useTranslation();
+  const currentLang: SupportedLocale =
+    i18n.resolvedLanguage === 'en' ? 'en' : 'ru';
+
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const [heroMode, setHeroMode] = useState<HeroMode>('catalog');
+  const [showcaseIdx, setShowcaseIdx] = useState<number>(0);
+  const [sliderPos, setSliderPos] = useState<number>(55);
+  const [isDraggingSlider, setIsDraggingSlider] = useState<boolean>(false);
+  const [track, setTrack] = useState<TrackId>('b2b');
+  const [scope, setScope] = useState<ScopeId>('module');
+  const touchStartXRef = useRef<number | null>(null);
+  const deliverySliderRef = useRef<HTMLDivElement | null>(null);
+
+  const heroCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const heroStageRef = useRef<HTMLDivElement | null>(null);
+  const tiltWrapRef = useRef<HTMLDivElement | null>(null);
+  const shadowRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = currentLang;
+    document.title = t('meta.title');
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', t('meta.description'));
+    }
+  }, [currentLang, t]);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    const cleanupHeroGl = initHeroCanvas(heroCanvasRef.current);
+
+    let lenis: InstanceType<typeof Lenis> | null = null;
+    let lenisTicker: ((time: number) => void) | null = null;
+    if (!prefersReduced) {
+      lenis = new Lenis({
+        duration: 1.0,
+        easing: (val: number) => Math.min(1, 1.001 - Math.pow(2, -10 * val)),
+        smoothWheel: true,
+      });
+      lenisTicker = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+      gsap.ticker.add(lenisTicker);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    let targetRotX = 0;
+    let targetRotY = 0;
+    let curRotX = 0;
+    let curRotY = 0;
+    let velX = 0;
+    let velY = 0;
+    let tiltTicker: (() => void) | null = null;
+
+    const heroStage = heroStageRef.current;
+    const onHeroMove = (e: PointerEvent) => {
+      if (!heroStage) return;
+      const rect = heroStage.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      targetRotY = nx * 8;
+      targetRotX = -ny * 6;
+    };
+    const onHeroLeave = () => {
+      targetRotX = 0;
+      targetRotY = 0;
+    };
+
+    if (heroStage && tiltWrapRef.current && !prefersReduced) {
+      heroStage.addEventListener('pointermove', onHeroMove);
+      heroStage.addEventListener('pointerleave', onHeroLeave);
+      tiltTicker = () => {
+        const ax = (targetRotX - curRotX) * 0.08;
+        const ay = (targetRotY - curRotY) * 0.08;
+        velX = (velX + ax) * 0.82;
+        velY = (velY + ay) * 0.82;
+        curRotX += velX;
+        curRotY += velY;
+        if (tiltWrapRef.current) {
+          tiltWrapRef.current.style.transform = `rotateX(${curRotX.toFixed(2)}deg) rotateY(${curRotY.toFixed(2)}deg)`;
+        }
+        if (shadowRef.current) {
+          shadowRef.current.style.transform = `translateX(${(-curRotY * 1.4).toFixed(1)}px) scale(${1 - Math.abs(curRotX) * 0.01})`;
+        }
+      };
+      gsap.ticker.add(tiltTicker);
+    }
+
+    return () => {
+      cleanupHeroGl();
+      if (tiltTicker) gsap.ticker.remove(tiltTicker);
+      if (lenisTicker) gsap.ticker.remove(lenisTicker);
+      lenis?.destroy();
+      heroStage?.removeEventListener('pointermove', onHeroMove);
+      heroStage?.removeEventListener('pointerleave', onHeroLeave);
+    };
+  }, []);
+
+  const toggleLanguage = () => {
+    setAppLanguage(currentLang === 'ru' ? 'en' : 'ru');
+  };
+
+  const deliveryIdx: 0 | 1 = sliderPos >= 50 ? 0 : 1;
+
+  const updateSliderFromClientX = (clientX: number) => {
+    const el = deliverySliderRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const nextPos = ((clientX - rect.left) / rect.width) * 100;
+    setSliderPos(Math.min(100, Math.max(0, nextPos)));
+  };
+
+  const selectDeliveryMode = (idx: 0 | 1) => {
+    setIsDraggingSlider(false);
+    setSliderPos(idx === 0 ? 82 : 18);
+  };
+
+  const heroModeIdx = HERO_MODES.findIndex((item) => item.id === heroMode);
+
+  const selectedTrackMeta =
+    TRACK_OPTIONS.find((item) => item.id === track) ?? TRACK_OPTIONS[0];
+
+  const isHourlyTrack = selectedTrackMeta.baseFixed === null;
+  const formattedPrice =
+    selectedTrackMeta.baseFixed === null
+      ? t('configurator.priceHourly')
+      : `$${selectedTrackMeta.baseFixed + (scope === 'turnkey' ? 200 : 0)}`;
+
+  const scopeOptionTwoLabel = isHourlyTrack
+    ? t('configurator.scopes.sprint')
+    : t('configurator.scopes.turnkey');
+
+  const activeScopeDisplayLabel =
+    scope === 'module' ? t('configurator.scopes.module') : scopeOptionTwoLabel;
+
+  const activeTrackDisplayLabel = t(`configurator.tracks.${track}.label`);
+
+  const prefillText = t('configurator.telegramPrefill', {
+    track: activeTrackDisplayLabel,
+    scope: activeScopeDisplayLabel,
+    price: formattedPrice,
+  });
+  const configuratorTelegramHref = `${TELEGRAM_BASE_URL}?text=${encodeURIComponent(prefillText)}`;
+
+  return (
+    <>
+      <div className="grain-overlay" aria-hidden="true" />
+
+      <header className="site-header" id="site-header">
+        <div className="container header-inner">
+          <a
+            href="#hero"
+            className="brand-lockup"
+            aria-label={t('header.brandAria')}
+          >
+            <svg
+              className="brand-mark"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect
+                x="2.5"
+                y="2.5"
+                width="19"
+                height="19"
+                rx="4.5"
+                stroke="currentColor"
+                strokeWidth="1.9"
+              />
+              <path
+                d="M7.5 8.5H13.5C15.1569 8.5 16.5 9.61929 16.5 11C16.5 12.1 15.65 13 14.4 13.3C15.85 13.55 16.9 14.65 16.9 16C16.9 17.5 15.5 18.5 13.8 18.5H7.5V8.5Z"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span className="brand-wordmark">{t('header.brand')}</span>
+          </a>
+
+          <nav className="header-nav" aria-label={t('header.navAria')}>
+            <a href="#work" className="nav-link">
+              {t('header.navCases')}
+            </a>
+            <a href="#configurator" className="nav-link">
+              {t('header.navFormats')}
+            </a>
+
+            <button
+              type="button"
+              className="lang-toggle"
+              aria-label={t('header.langAria')}
+              onClick={toggleLanguage}
+            >
+              {t('header.langSwitch')}
+            </button>
+
+            <button
+              type="button"
+              className="icon-btn theme-toggle"
+              id="theme-toggle"
+              aria-label={t('header.themeAria')}
+              aria-pressed={theme === 'dark'}
+              title={t('header.themeTitle')}
+              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+            >
+              <svg
+                id="theme-icon-sun"
+                width="17"
+                height="17"
+                viewBox="0 0 256 256"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="128"
+                  cy="128"
+                  r="56"
+                  stroke="currentColor"
+                  strokeWidth="18"
+                />
+                <line x1="128" y1="24" x2="128" y2="44" stroke="currentColor" strokeWidth="18" strokeLinecap="round" />
+                <line x1="128" y1="212" x2="128" y2="232" stroke="currentColor" strokeWidth="18" strokeLinecap="round" />
+                <line x1="24" y1="128" x2="44" y2="128" stroke="currentColor" strokeWidth="18" strokeLinecap="round" />
+                <line x1="212" y1="128" x2="232" y2="128" stroke="currentColor" strokeWidth="18" strokeLinecap="round" />
+                <line x1="54" y1="54" x2="68" y2="68" stroke="currentColor" strokeWidth="18" strokeLinecap="round" />
+                <line x1="188" y1="188" x2="202" y2="202" stroke="currentColor" strokeWidth="18" strokeLinecap="round" />
+                <line x1="54" y1="202" x2="68" y2="188" stroke="currentColor" strokeWidth="18" strokeLinecap="round" />
+                <line x1="188" y1="68" x2="202" y2="54" stroke="currentColor" strokeWidth="18" strokeLinecap="round" />
+              </svg>
+              <svg
+                id="theme-icon-moon"
+                width="17"
+                height="17"
+                viewBox="0 0 256 256"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M210.69 158.18A96.78 96.78 0 0 1 192 160 96.11 96.11 0 0 1 96 64a96.78 96.78 0 0 1 1.82-18.69A96.04 96.04 0 1 0 210.69 158.18Z"
+                  stroke="currentColor"
+                  strokeWidth="18"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            <a
+              href={TELEGRAM_BASE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary btn-sm header-cta"
+              aria-label={t('header.telegramAria')}
+            >
+              {t('header.telegramCta')}
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        {/* SECTION 1: Open 2-Column Hero */}
+        <section id="hero" className="page-section hero-section">
+          <canvas
+            ref={heroCanvasRef}
+            id="hero-gl-canvas"
+            className="hero-canvas"
+            aria-hidden="true"
+          />
+
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <h1 className="hero-title">{t('hero.headline')}</h1>
+              <p className="hero-sub">{t('hero.subheadline')}</p>
+
+              <div className="hero-actions">
+                <a href="#configurator" className="btn btn-primary">
+                  {t('hero.primaryCta')}
+                </a>
+                <a
+                  href={DKMLINE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost"
+                  aria-label={t('hero.secondaryCtaAria')}
+                >
+                  {t('hero.secondaryCta')}
+                </a>
+              </div>
+            </div>
+
+            <div className="hero-stage" ref={heroStageRef} id="hero-stage">
+              <div
+                className="flask-tilt-wrap hero-mockup-wrap"
+                ref={tiltWrapRef}
+                id="hero-tilt-wrap"
+              >
+                <HeroMockup mode={heroMode} />
+              </div>
+              <div
+                className="flask-shadow"
+                ref={shadowRef}
+                aria-hidden="true"
+              />
+
+              <div
+                className="hero-swatches"
+                role="tablist"
+                aria-label={t('hero.tabsAria')}
+                onKeyDown={(e) =>
+                  handleTabListKeyDown(
+                    e,
+                    heroModeIdx >= 0 ? heroModeIdx : 0,
+                    HERO_MODES.length,
+                    (nextIdx) => setHeroMode(HERO_MODES[nextIdx].id)
+                  )
+                }
+              >
+                {HERO_MODES.map((item) => {
+                  const isActive = heroMode === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      tabIndex={isActive ? 0 : -1}
+                      className={`swatch-btn${isActive ? ' is-active' : ''}`}
+                      aria-selected={isActive}
+                      onClick={() => setHeroMode(item.id)}
+                    >
+                      <span
+                        className="swatch-dot"
+                        style={{ background: item.dot }}
+                      />
+                      <span className="swatch-label">
+                        {t(`hero.tabs.${item.id}.label`)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SHOWCASE CAROUSEL: 4-Slide Architectural Vector Showcase */}
+        <section
+          id="showcase"
+          className="showcase-carousel-section"
+          aria-label={t('showcase.ariaLabel')}
+        >
+          <div className="container">
+            <div
+              className="showcase-mock-frame"
+              onClick={() => setShowcaseIdx((prev) => (prev + 1) % 4)}
+              onTouchStart={(e) => {
+                touchStartXRef.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (touchStartXRef.current === null) return;
+                const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+                const deltaX = endX - touchStartXRef.current;
+                touchStartXRef.current = null;
+                if (Math.abs(deltaX) > 36) {
+                  setShowcaseIdx((prev) =>
+                    deltaX < 0 ? (prev + 1) % 4 : (prev + 3) % 4
+                  );
+                }
+              }}
+            >
+              <ShowcaseVisual slideIndex={showcaseIdx} />
+
+              <div className="showcase-mock-caption">
+                <h2 className="showcase-mock-title">
+                  {t(`showcase.slides.${showcaseIdx}.title`)}
+                </h2>
+                <p className="showcase-mock-sub">
+                  {t(`showcase.slides.${showcaseIdx}.subtitle`)}
+                </p>
+              </div>
+
+              <div
+                className="showcase-mock-pill"
+                role="tablist"
+                aria-label={t('showcase.tabsAria')}
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) =>
+                  handleTabListKeyDown(e, showcaseIdx, 4, (nextIdx) =>
+                    setShowcaseIdx(nextIdx)
+                  )
+                }
+              >
+                {[0, 1, 2, 3].map((idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    role="tab"
+                    tabIndex={showcaseIdx === idx ? 0 : -1}
+                    aria-selected={showcaseIdx === idx}
+                    aria-label={t('showcase.slideAria', { num: idx + 1 })}
+                    className={`showcase-dash-btn${
+                      showcaseIdx === idx ? ' is-active' : ''
+                    }`}
+                    onClick={() => setShowcaseIdx(idx)}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* DELIVERY SECTION: Two-Column Open Editorial (Draggable Split Comparison + 2 Toggle Pills + 2 Big Numbers) */}
+        <section
+          id="delivery"
+          className="delivery-section"
+          aria-label={t('delivery.ariaLabel')}
+        >
+          <div className="container delivery-grid">
+            <div
+              ref={deliverySliderRef}
+              className={`delivery-slider${
+                isDraggingSlider ? ' is-dragging' : ''
+              }`}
+              onPointerDown={(e) => {
+                if (e.button !== 0 && e.pointerType === 'mouse') return;
+                setIsDraggingSlider(true);
+                updateSliderFromClientX(e.clientX);
+                try {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                } catch {
+                  // Pointer capture unsupported in some synthetic event environments
+                }
+              }}
+              onPointerMove={(e) => {
+                if (!isDraggingSlider) return;
+                updateSliderFromClientX(e.clientX);
+              }}
+              onPointerUp={(e) => {
+                if (!isDraggingSlider) return;
+                setIsDraggingSlider(false);
+                try {
+                  if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                    e.currentTarget.releasePointerCapture(e.pointerId);
+                  }
+                } catch {
+                  // Ignore release error
+                }
+              }}
+              onPointerCancel={() => setIsDraggingSlider(false)}
+            >
+              {/* Bottom / Right Layer: Turnkey Product */}
+              <div className="delivery-layer delivery-layer-turnkey">
+                <span className="delivery-corner-badge is-right">
+                  {t('delivery.pills.1')}
+                </span>
+                <DeliveryVisual variant="turnkey" />
+              </div>
+
+              {/* Top / Left Layer: Sprint / Integration (Clipped via clip-path) */}
+              <div
+                className="delivery-layer delivery-layer-sprint"
+                style={{
+                  clipPath: `inset(0 ${100 - sliderPos}% 0 0)`,
+                }}
+              >
+                <span className="delivery-corner-badge is-left">
+                  {t('delivery.pills.0')}
+                </span>
+                <DeliveryVisual variant="sprint" />
+              </div>
+
+              {/* Tactile Vertical Handle */}
+              <div
+                className="delivery-slider-handle"
+                style={{ left: `${sliderPos}%` }}
+                aria-hidden="true"
+              >
+                <span className="delivery-slider-line" />
+                <span className="delivery-slider-knob">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M9 7L4 12L9 17M15 7L20 12L15 17"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+
+              {/* Accessible Keyboard Range Control */}
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={1}
+                value={Math.round(sliderPos)}
+                aria-label={t('delivery.sliderAria')}
+                aria-valuetext={
+                  deliveryIdx === 0
+                    ? t('delivery.pills.0')
+                    : t('delivery.pills.1')
+                }
+                className="delivery-slider-range"
+                onChange={(e) => {
+                  setIsDraggingSlider(false);
+                  setSliderPos(Number(e.target.value));
+                }}
+              />
+            </div>
+
+            <div className="delivery-copy">
+              <h2 className="delivery-title">{t('delivery.title')}</h2>
+              <p className="delivery-subtitle">{t('delivery.subtitle')}</p>
+
+              <div
+                className="delivery-pills"
+                role="tablist"
+                aria-label={t('delivery.pillsAria')}
+                onKeyDown={(e) =>
+                  handleTabListKeyDown(e, deliveryIdx, 2, (nextIdx) =>
+                    selectDeliveryMode(nextIdx === 0 ? 0 : 1)
+                  )
+                }
+              >
+                {([0, 1] as const).map((idx) => {
+                  const isActive = deliveryIdx === idx;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      role="tab"
+                      tabIndex={isActive ? 0 : -1}
+                      aria-selected={isActive}
+                      className={`pill-option delivery-pill${
+                        isActive ? ' is-active' : ''
+                      }`}
+                      onClick={() => selectDeliveryMode(idx)}
+                    >
+                      <span
+                        className="dot"
+                        style={{
+                          background: idx === 0 ? '#2B5B78' : '#3D5740',
+                        }}
+                      />
+                      <span>{t(`delivery.pills.${idx}`)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="delivery-status-caption">
+                {t(`delivery.modeDescriptions.${deliveryIdx}`)}
+              </p>
+
+              <div className="delivery-metrics">
+                {([0, 1] as const).map((idx) => {
+                  const isActive = deliveryIdx === idx;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      aria-pressed={isActive}
+                      className={`delivery-metric-item${
+                        isActive ? ' is-active' : ''
+                      }`}
+                      onClick={() => selectDeliveryMode(idx)}
+                    >
+                      <span className="delivery-metric-value">
+                        {t(`delivery.metrics.${idx}.value`)}
+                      </span>
+                      <span className="delivery-metric-label">
+                        {t(`delivery.metrics.${idx}.label`)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2: Open Borderless Editorial List */}
+        <section
+          id="work"
+          className="page-section editorial-section"
+          aria-label={t('work.ariaLabel')}
+        >
+          <div className="container">
+            <div className="editorial-list">
+              <article className="editorial-row">
+                <span className="editorial-index">
+                  {t('work.items.dkm.index')}
+                </span>
+                <div className="editorial-body">
+                  <div className="editorial-head">
+                    <h2 className="editorial-title">
+                      {t('work.items.dkm.title')}
+                    </h2>
+                    <a
+                      href={DKMLINE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="editorial-link"
+                      aria-label={t('work.items.dkm.linkAria')}
+                    >
+                      {t('work.items.dkm.linkLabel')}
+                    </a>
+                  </div>
+                  <p className="editorial-text">{t('work.items.dkm.text')}</p>
+                </div>
+              </article>
+
+              <article className="editorial-row">
+                <span className="editorial-index">
+                  {t('work.items.stars.index')}
+                </span>
+                <div className="editorial-body">
+                  <h2 className="editorial-title">
+                    {t('work.items.stars.title')}
+                  </h2>
+                  <p className="editorial-text">{t('work.items.stars.text')}</p>
+                </div>
+              </article>
+
+              <article className="editorial-row">
+                <span className="editorial-index">
+                  {t('work.items.outsource.index')}
+                </span>
+                <div className="editorial-body">
+                  <h2 className="editorial-title">
+                    {t('work.items.outsource.title')}
+                  </h2>
+                  <p className="editorial-text">
+                    {t('work.items.outsource.text')}
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 3: Open Material Configurator */}
+        <section id="configurator" className="page-section order-section">
+          <div className="container order-grid">
+            <div className="order-visual-wrap" id="configurator-preview">
+              <HeroMockup mode={selectedTrackMeta.visualMode} />
+            </div>
+
+            <div className="order-panel">
+              <h2 className="section-title">{t('configurator.title')}</h2>
+              <p className="order-price" id="configurator-price">
+                {formattedPrice}
+              </p>
+
+              <div className="config-group">
+                <span className="config-label">
+                  {t('configurator.trackLabel')}
+                </span>
+                <div className="option-row" id="configurator-track-row">
+                  {TRACK_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={`pill-option${
+                        track === opt.id ? ' is-active' : ''
+                      }`}
+                      aria-pressed={track === opt.id}
+                      onClick={() => setTrack(opt.id)}
+                    >
+                      <span
+                        className="dot"
+                        style={{ background: opt.dot }}
+                      />
+                      {t(`configurator.tracks.${opt.id}.label`)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="config-group">
+                <span className="config-label">
+                  {t('configurator.scopeLabel')}
+                </span>
+                <div className="option-row" id="configurator-scope-row">
+                  <button
+                    type="button"
+                    className={`pill-option${
+                      scope === 'module' ? ' is-active' : ''
+                    }`}
+                    aria-pressed={scope === 'module'}
+                    onClick={() => setScope('module')}
+                  >
+                    {t('configurator.scopes.module')}
+                  </button>
+                  <button
+                    type="button"
+                    className={`pill-option${
+                      scope === 'turnkey' ? ' is-active' : ''
+                    }`}
+                    aria-pressed={scope === 'turnkey'}
+                    onClick={() => setScope('turnkey')}
+                  >
+                    {scopeOptionTwoLabel}
+                  </button>
+                </div>
+              </div>
+
+              <div className="spec-list">
+                <div className="spec-row">
+                  <span className="spec-key">
+                    {t('configurator.specs.stackKey')}
+                  </span>
+                  <span className="spec-val">
+                    {t('configurator.specs.stackVal')}
+                  </span>
+                </div>
+                <div className="spec-row">
+                  <span className="spec-key">
+                    {t('configurator.specs.deployKey')}
+                  </span>
+                  <span className="spec-val">
+                    {t('configurator.specs.deployVal')}
+                  </span>
+                </div>
+                <div className="spec-row">
+                  <span className="spec-key">
+                    {t('configurator.specs.billingKey')}
+                  </span>
+                  <span className="spec-val">
+                    {t('configurator.specs.billingVal')}
+                  </span>
+                </div>
+              </div>
+
+              <a
+                href={configuratorTelegramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary btn-full"
+                id="configurator-telegram-cta"
+              >
+                {t('configurator.cta', { price: formattedPrice })}
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <p className="footer-line">
+            <span>{t('footer.brandCopy')}</span>
+            <span>{t('footer.separator')}</span>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              {t('footer.github')}
+            </a>
+            <span>{t('footer.separator')}</span>
+            <a
+              href={TELEGRAM_BASE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              {t('footer.telegram')}
+            </a>
+          </p>
+        </div>
+      </footer>
+    </>
+  );
+}

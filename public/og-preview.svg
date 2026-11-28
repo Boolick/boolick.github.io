@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F6F5F1" />
+  <rect x="36" y="36" width="1128" height="558" rx="28" fill="#FFFFFF" stroke="#141413" stroke-opacity="0.08" stroke-width="1.5" />
+
+  <!-- Brand Lockup -->
+  <g transform="translate(96, 108)">
+    <rect x="0" y="0" width="38" height="38" rx="9" stroke="#3D5740" stroke-width="3.2" />
+    <path d="M11 11H22C25.3 11 28 13.1 28 15.8C28 17.9 26.3 19.6 23.9 20.2C26.7 20.7 28.8 22.8 28.8 25.4C28.8 28.3 26 30.2 22.7 30.2H11V11Z" stroke="#3D5740" stroke-width="2.8" stroke-linejoin="round" />
+    <text x="54" y="27" fill="#141413" font-family="'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.02em">Александр Булло</text>
+  </g>
+
+  <!-- Primary Editorial Title -->
+  <text x="96" y="278" fill="#141413" font-family="'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="700" letter-spacing="-0.03em">
+    Веб-продукты и Telegram Mini Apps
+  </text>
+  <text x="96" y="346" fill="#6E6D68" font-family="'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif" font-size="28" font-weight="500" letter-spacing="-0.01em">
+    Next.js · Payload CMS · Telegram Stars · Frontend Outsourcing
+  </text>
+
+  <!-- Bottom Divider & Meta Pills -->
+  <line x1="96" y1="454" x2="1104" y2="454" stroke="#141413" stroke-opacity="0.1" stroke-width="1.5" />
+
+  <g transform="translate(96, 488)">
+    <rect x="0" y="0" width="214" height="44" rx="22" fill="#F1F0EB" />
+    <circle cx="24" cy="22" r="5" fill="#3D5740" />
+    <text x="40" y="28" fill="#141413" font-family="'Plus Jakarta Sans', 'Manrope', sans-serif" font-size="17" font-weight="600">B2B-каталоги</text>
+
+    <rect x="230" y="0" width="246" height="44" rx="22" fill="#F1F0EB" />
+    <circle cx="254" cy="22" r="5" fill="#2B5B78" />
+    <text x="270" y="28" fill="#141413" font-family="'Plus Jakarta Sans', 'Manrope', sans-serif" font-size="17" font-weight="600">TG Mini Apps + Stars</text>
+
+    <rect x="492" y="0" width="236" height="44" rx="22" fill="#F1F0EB" />
+    <circle cx="516" cy="22" r="5" fill="#3A3F3D" />
+    <text x="532" y="28" fill="#141413" font-family="'Plus Jakarta Sans', 'Manrope', sans-serif" font-size="17" font-weight="600">Субподряд студиям</text>
+  </g>
+</svg>

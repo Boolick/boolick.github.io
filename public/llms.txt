@@ -1,0 +1,23 @@
+# Alexander Bullo (Александр Булло) — Web Engineering & Telegram Mini Apps
+
+> Frontend & Telegram Mini Apps Engineer building fast B2B web products, Next.js + Payload CMS catalogs, Telegram Mini Apps with native Telegram Stars payment integration, and providing frontend outsourcing for web studios.
+
+## Core Focus & Capabilities
+- **B2B Websites & Catalogs:** Next.js, Payload CMS, TypeScript, and Docker deployment on client VPS with automated lead routing to Telegram bots.
+- **Telegram Mini Apps & Stars:** Turnkey Telegram Mini Apps and native in-app Telegram Stars payment integration.
+- **Frontend Outsourcing for Studios:** React, Next.js, TypeScript, and Feature-Sliced Design (FSD) on fixed-scope or hourly sprint terms ($15/h).
+
+## Selected Case Study
+- [dkmline.by — B2B Industrial Container Catalog](https://dkmline.by): Commercial B2B catalog built with Next.js and Payload CMS, deployed in Docker, with quote requests routed directly to a client Telegram bot.
+
+## Pricing & Engagement Formats
+- **B2B Site / Catalog (`B2B-сайт / Каталог`):** from $500 (Module / Integration) to $700 (Turnkey MVP).
+- **TG Mini App / Stars (`TG Mini App / Stars`):** from $200 (Module / Integration) to $400 (Turnkey MVP).
+- **Agency Outsourcing (`Аутсорс для студии`):** $15/h (Module / Integration or Full-time Sprint).
+- **Tech Stack:** React, Next.js, TypeScript, Payload CMS, Docker, Git.
+- **Billing:** USDT or bank invoice.
+
+## Contact & Links
+- **Telegram:** https://t.me/AlexanderBullo (@AlexanderBullo)
+- **GitHub:** https://github.com/Boolick
+- **Live Case Study:** https://dkmline.by
