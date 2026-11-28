@@ -15,6 +15,7 @@
 - **Локализация:** `i18next` / `react-i18next` (RU / EN с сохранением выбранного языка в `localStorage`)
 - **Визуал и анимация:** процедурный WebGL2-фон с поддержкой `prefers-reduced-motion`, GSAP + Lenis, векторные архитектурные схемы, светлая и тёмная темы
 - **Безопасность:** production-CSP в собранном `dist/index.html`, `Referrer-Policy`, `rel="noopener noreferrer"` на всех внешних ссылках, отсутствие source maps в production-сборке
+- **SEO и Agentic Browsing (ARD):** `public/llms.txt`, `public/.well-known/ai-catalog.json`, `public/.well-known/ard.json` и `<link rel="ai-catalog" / "ard">` в `index.html`
 
 ## Локальный запуск
 
@@ -57,7 +58,7 @@ npm run preview
 3. В разделе **Build and deployment → Source** выберите **GitHub Actions**.
 4. После завершения workflow `Deploy to GitHub Pages` сайт будет опубликован по URL из вкладки Actions / Settings → Pages.
 
-> **Совет по SEO после публикации:** когда получите финальный URL сайта на GitHub Pages (или подключите свой домен), при желании добавьте `public/sitemap.xml` и строку `Sitemap: https://<ваш-домен>/sitemap.xml` в `public/robots.txt`.
+> **Совет по SEO и AI-индексации после публикации:** когда получите финальный URL сайта на GitHub Pages (или подключите свой домен), при желании добавьте `public/sitemap.xml`, строку `Sitemap: https://<ваш-домен>/sitemap.xml` в `public/robots.txt`, а также запись `llms.txt` (`"type": "text/markdown"`, `"url": "https://<ваш-домен>/llms.txt"`) в `public/.well-known/ai-catalog.json` и `public/.well-known/ard.json`.
 
 ## Кастомизация контента
 

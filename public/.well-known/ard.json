@@ -1,0 +1,31 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Alexander Bullo — Web Engineering & Telegram Mini Apps"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:github.com:boolick:web-engineering",
+      "displayName": "Alexander Bullo — GitHub & Engineering Services",
+      "type": "text/html",
+      "url": "https://github.com/Boolick",
+      "description": "B2B catalogs on Next.js & Payload CMS, Telegram Mini Apps with Telegram Stars payments, and React/TypeScript/FSD frontend outsourcing for studios.",
+      "representativeQueries": [
+        "Hire Next.js and Payload CMS developer for B2B catalog",
+        "Integrate Telegram Stars payments in Telegram Mini App",
+        "Frontend outsourcing developer React TypeScript FSD"
+      ]
+    },
+    {
+      "identifier": "urn:air:dkmline.by:catalog:b2b-containers",
+      "displayName": "dkmline.by — B2B Industrial Container Catalog",
+      "type": "text/html",
+      "url": "https://dkmline.by/",
+      "description": "Production B2B catalog built with Next.js and Payload CMS, deployed via Docker with automated Telegram bot lead routing.",
+      "representativeQueries": [
+        "Example B2B catalog built with Next.js and Payload CMS",
+        "Industrial container catalog with Telegram bot quote routing"
+      ]
+    }
+  ]
+}
