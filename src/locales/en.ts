@@ -1,8 +1,8 @@
 export const en = {
   meta: {
-    title: 'Alexander Bullo — Web Products & Telegram Mini Apps',
+    title: 'Alexander Bullo — Business Websites & Telegram Mini Apps',
     description:
-      'B2B catalogs on Next.js & Payload CMS, Telegram Stars payments, and reliable frontend outsourcing for studios.',
+      'I build fast B2B websites, product catalogs, and Telegram Mini Apps. Direct collaboration with an engineer, clear timelines, and full code & server ownership.',
   },
   header: {
     brand: 'Alexander Bullo',
@@ -18,22 +18,26 @@ export const en = {
     telegramAria: 'Message Alexander Bullo on Telegram',
   },
   hero: {
-    headline: 'I build fast web products & Telegram Mini Apps.',
-    subheadline:
-      'B2B catalogs on Next.js & Payload CMS, Telegram Stars payments, and reliable frontend outsourcing for studios.',
-    primaryCta: 'Estimate Project',
-    secondaryCta: 'dkmline.by ↗',
-    secondaryCtaAria: 'Open dkmline.by in a new tab',
-    tabsAria: 'Select visual preview',
+    headline: 'I build business websites and Telegram Mini Apps.',
+    primaryCta: 'Estimate Timeline',
+    secondaryCta: 'Case: dkmline.by ↗',
+    secondaryCtaAria: 'Open live case study dkmline.by in a new tab',
+    tabsAria: 'Select solution area',
     tabs: {
       catalog: {
-        label: 'B2B Catalog',
+        label: 'Business Catalog',
+        subheadline:
+          'Fast website with an intuitive admin panel: your team updates products and prices without a developer, and inquiries arrive straight in Telegram. Launched in 7–10 days on your server.',
       },
       miniapp: {
-        label: 'TG Mini App + Stars',
+        label: 'Telegram Service',
+        subheadline:
+          'Telegram Mini Apps for booking, service catalogs, client portals, and native Telegram Stars payments. Nothing for customers to download — everything works seamlessly inside Telegram.',
       },
       outsource: {
-        label: 'Agency Outsourcing',
+        label: 'For Web Studios',
+        subheadline:
+          'Plugging into client projects on React, Next.js, and TypeScript: working directly from Figma and specs, following repository architecture (FSD), and delivering on time without hand-holding.',
       },
     },
   },
@@ -43,43 +47,48 @@ export const en = {
     slideAria: 'Slide {{num}}',
     slides: [
       {
-        title: 'dkmline.by B2B Catalog',
-        subtitle: 'Next.js 16 · Payload CMS · Docker',
+        title: 'A catalog easy to manage',
+        subtitle:
+          'Your team updates products and prices in a clean admin panel — no developer needed',
       },
       {
-        title: 'Instant Telegram Leads',
-        subtitle: "Automated quote routing straight to client's bot",
+        title: 'Zero lost sales inquiries',
+        subtitle:
+          'Website quote requests arrive instantly in your sales team Telegram bot',
       },
       {
-        title: 'Telegram Mini Apps + Stars',
-        subtitle: 'Native in-app payments delivered in 2–3 days',
+        title: 'Native payments inside Telegram',
+        subtitle:
+          'Customers pay for access or services in two taps via Telegram Stars',
       },
       {
-        title: 'Frontend for Web Studios',
-        subtitle: 'React, TypeScript, Next.js & FSD architecture',
+        title: 'Reliable frontend for web studios',
+        subtitle:
+          'Clean React, Next.js & TypeScript code following FSD — predictable delivery, zero hand-holding',
       },
     ],
   },
   delivery: {
-    ariaLabel: 'Delivery formats and timelines',
-    pillsAria: 'Select delivery mode',
-    sliderAria: 'Compare delivery modes: sprint vs turnkey product',
-    title: 'Targeted sprint or turnkey product.',
+    ariaLabel: 'Collaboration formats and timelines',
+    pillsAria: 'Select collaboration format',
+    sliderAria:
+      'Compare formats: integration and updates vs turnkey launch',
+    title: 'Join your existing product or launch from scratch.',
     subtitle:
-      'I plug directly into your existing codebase or build a product from scratch — shipped with Docker on your own server.',
-    pills: ['Sprint / Integration', 'Turnkey Product'],
+      'I work directly with you — no account managers or middlemen. Scope is agreed upfront, and all source code and infrastructure stay fully yours.',
+    pills: ['Updates & Integrations', 'Turnkey Launch'],
     modeDescriptions: [
-      'Sprint mode: plugging straight into your repository for Telegram Stars, features, and fixes.',
-      'Turnkey mode: architecture, full-cycle development from scratch, and Docker deployment.',
+      'Targeted work on your existing site or product: Telegram Stars payments, lead capture workflows, and new modules.',
+      'End-to-end delivery: structure, development, admin panel, and deployment to your own server.',
     ],
     metrics: [
       {
         value: '2–3 days',
-        label: 'Stars & module integration',
+        label: 'Payments & module integration',
       },
       {
         value: '7–10 days',
-        label: 'B2B catalog or MVP',
+        label: 'Catalog or service launch',
       },
     ],
   },
@@ -88,55 +97,71 @@ export const en = {
     items: {
       dkm: {
         index: '01',
-        title: 'dkmline.by B2B Catalog',
-        text: 'Live B2B industrial container catalog built with Next.js & Payload CMS. Quote requests route straight to a Telegram bot, deployed via Docker.',
-        linkLabel: 'dkmline.by ↗',
-        linkAria: 'Open dkmline.by in a new tab',
+        title: 'B2B Catalog for dkmline.by',
+        text: 'Production industrial container catalog built for speed on any device. Managers update products independently, quote requests go straight to Telegram, and the platform runs on the client’s own server (Next.js, Payload CMS, Docker).',
+        linkLabel: 'Visit dkmline.by ↗',
+        linkAria: 'Open live site dkmline.by in a new tab',
       },
       stars: {
         index: '02',
-        title: 'Telegram Mini Apps & Stars',
-        text: 'Turnkey Mini Apps and native Telegram Stars payment integration delivered in 2–3 days.',
+        title: 'Telegram Mini Apps & Stars Payments',
+        text: 'I build services and client portals directly inside Telegram — no separate app install required. Native Telegram Stars payment integration delivered in 2–3 days for subscriptions, digital services, and fast checkout.',
       },
       outsource: {
         index: '03',
-        title: 'Frontend Outsourcing for Studios',
-        text: 'Jumping into React, Next.js, TypeScript & FSD projects on fixed or hourly terms. Direct communication with founders or tech leads.',
+        title: 'Frontend Capacity for Web Studios',
+        text: 'Plugging into client and product teams with React, Next.js, TypeScript, and FSD on fixed-scope tasks or dedicated sprints. Direct communication with founders or tech leads, adhering strictly to repo standards and deadlines.',
       },
     },
   },
   configurator: {
-    title: 'Project Estimator',
-    trackLabel: 'Track',
-    scopeLabel: 'Scope',
+    title: 'Timeline Estimate',
+    trackLabel: 'Project Type',
+    scopeLabel: 'Format',
     tracks: {
       b2b: {
-        label: 'B2B Site / Catalog',
+        label: 'Website / B2B Catalog',
       },
       miniapp: {
-        label: 'TG Mini App / Stars',
+        label: 'Telegram Mini App / Stars',
       },
       outsource: {
-        label: 'Agency Outsourcing',
+        label: 'Web Studio Support',
       },
     },
     scopes: {
-      module: 'Module / Integration',
-      turnkey: 'Turnkey MVP',
-      sprint: 'Full-time Sprint',
+      module: 'Updates / Integration',
+      turnkey: 'Turnkey Launch',
+      outsourceModule: 'Targeted Tasks',
+      sprint: 'Dedicated Sprint',
     },
-    priceHourly: '$15/h',
+    timelines: {
+      b2b: {
+        module: '3–5 days',
+        turnkey: '7–10 days',
+      },
+      miniapp: {
+        module: '2–3 days',
+        turnkey: '5–8 days',
+      },
+      outsource: {
+        module: 'Start in 1–2 days',
+        turnkey: 'Sprint from 1 week',
+      },
+    },
     specs: {
-      stackKey: 'Stack',
-      stackVal: 'React, Next.js, TypeScript, Payload CMS',
-      deployKey: 'Deploy',
-      deployVal: 'Docker on your VPS + Git',
-      billingKey: 'Billing',
-      billingVal: 'USDT or bank invoice',
+      resultKey: 'Handover',
+      resultVal: 'Full source code ownership & deployment to your server',
+      stackKey: 'Tech Stack',
+      stackVal: 'React, Next.js, TypeScript, Payload CMS, Docker',
+      billingKey: 'Terms',
+      billingVal: 'Contract & bank invoice; flexible payment options on request',
     },
-    cta: 'Discuss on Telegram — {{price}}',
+    cta: 'Discuss Project on Telegram',
+    ctaNote:
+      'No formal spec needed — we will walk through your goals, outline the best approach, and confirm budget and dates. I reply within the day.',
     telegramPrefill:
-      'Hi Alexander! I am interested in "{{track}}" ({{scope}}, estimate {{price}}). Could we discuss the project?',
+      'Hello Alexander! I am interested in "{{track}}" ({{scope}}, timeline: {{timeline}}). When would be a good time to discuss the project?',
   },
   footer: {
     brandCopy: '© 2026 Alexander Bullo',

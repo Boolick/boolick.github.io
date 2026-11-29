@@ -14,6 +14,10 @@ type ThemeMode = 'dark' | 'light';
 const THEME_STORAGE_KEY = 'alexander_bullo_theme';
 
 function getInitialTheme(): ThemeMode {
+  const attr = document.documentElement.getAttribute('data-theme');
+  if (attr === 'dark' || attr === 'light') {
+    return attr;
+  }
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'dark' || saved === 'light') {
@@ -31,15 +35,20 @@ const HERO_MODES: { id: HeroMode; dot: string }[] = [
   { id: 'outsource', dot: '#3A3F3D' },
 ];
 
+const HERO_MODE_TO_TRACK: Record<HeroMode, TrackId> = {
+  catalog: 'b2b',
+  miniapp: 'miniapp',
+  outsource: 'outsource',
+};
+
 const TRACK_OPTIONS: {
   id: TrackId;
   visualMode: HeroMode;
   dot: string;
-  baseFixed: number | null;
 }[] = [
-  { id: 'b2b', visualMode: 'catalog', dot: '#3D5740', baseFixed: 500 },
-  { id: 'miniapp', visualMode: 'miniapp', dot: '#2B5B78', baseFixed: 200 },
-  { id: 'outsource', visualMode: 'outsource', dot: '#3A3F3D', baseFixed: null },
+  { id: 'b2b', visualMode: 'catalog', dot: '#3D5740' },
+  { id: 'miniapp', visualMode: 'miniapp', dot: '#2B5B78' },
+  { id: 'outsource', visualMode: 'outsource', dot: '#3A3F3D' },
 ];
 
 const TELEGRAM_BASE_URL = 'https://t.me/AlexanderBullo';
@@ -91,6 +100,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
@@ -201,30 +211,36 @@ export default function App() {
     setSliderPos(idx === 0 ? 82 : 18);
   };
 
+  const selectHeroMode = (mode: HeroMode) => {
+    setHeroMode(mode);
+    setTrack(HERO_MODE_TO_TRACK[mode]);
+  };
+
   const heroModeIdx = HERO_MODES.findIndex((item) => item.id === heroMode);
 
   const selectedTrackMeta =
     TRACK_OPTIONS.find((item) => item.id === track) ?? TRACK_OPTIONS[0];
 
-  const isHourlyTrack = selectedTrackMeta.baseFixed === null;
-  const formattedPrice =
-    selectedTrackMeta.baseFixed === null
-      ? t('configurator.priceHourly')
-      : `$${selectedTrackMeta.baseFixed + (scope === 'turnkey' ? 200 : 0)}`;
+  const isOutsourceTrack = track === 'outsource';
+  const formattedTimeline = t(`configurator.timelines.${track}.${scope}`);
 
-  const scopeOptionTwoLabel = isHourlyTrack
+  const scopeOptionOneLabel = isOutsourceTrack
+    ? t('configurator.scopes.outsourceModule')
+    : t('configurator.scopes.module');
+
+  const scopeOptionTwoLabel = isOutsourceTrack
     ? t('configurator.scopes.sprint')
     : t('configurator.scopes.turnkey');
 
   const activeScopeDisplayLabel =
-    scope === 'module' ? t('configurator.scopes.module') : scopeOptionTwoLabel;
+    scope === 'module' ? scopeOptionOneLabel : scopeOptionTwoLabel;
 
   const activeTrackDisplayLabel = t(`configurator.tracks.${track}.label`);
 
   const prefillText = t('configurator.telegramPrefill', {
     track: activeTrackDisplayLabel,
     scope: activeScopeDisplayLabel,
-    price: formattedPrice,
+    timeline: formattedTimeline,
   });
   const configuratorTelegramHref = `${TELEGRAM_BASE_URL}?text=${encodeURIComponent(prefillText)}`;
 
@@ -360,10 +376,70 @@ export default function App() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <h1 className="hero-title">{t('hero.headline')}</h1>
-              <p className="hero-sub">{t('hero.subheadline')}</p>
+
+              <div
+                className="hero-swatches"
+                role="tablist"
+                aria-label={t('hero.tabsAria')}
+                onKeyDown={(e) =>
+                  handleTabListKeyDown(
+                    e,
+                    heroModeIdx >= 0 ? heroModeIdx : 0,
+                    HERO_MODES.length,
+                    (nextIdx) => selectHeroMode(HERO_MODES[nextIdx].id)
+                  )
+                }
+              >
+                {HERO_MODES.map((item) => {
+                  const isActive = heroMode === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      id={`hero-tab-${item.id}`}
+                      type="button"
+                      role="tab"
+                      tabIndex={isActive ? 0 : -1}
+                      className={`swatch-btn${isActive ? ' is-active' : ''}`}
+                      aria-selected={isActive}
+                      aria-controls={`hero-panel-${item.id}`}
+                      onClick={() => selectHeroMode(item.id)}
+                    >
+                      <span
+                        className="swatch-dot"
+                        style={{ background: item.dot }}
+                      />
+                      <span className="swatch-label">
+                        {t(`hero.tabs.${item.id}.label`)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="hero-sub-stack">
+                {HERO_MODES.map((item) => {
+                  const isActive = heroMode === item.id;
+                  return (
+                    <p
+                      key={item.id}
+                      id={`hero-panel-${item.id}`}
+                      role="tabpanel"
+                      aria-labelledby={`hero-tab-${item.id}`}
+                      aria-hidden={!isActive}
+                      className={`hero-sub-item${isActive ? ' is-active' : ''}`}
+                    >
+                      {t(`hero.tabs.${item.id}.subheadline`)}
+                    </p>
+                  );
+                })}
+              </div>
 
               <div className="hero-actions">
-                <a href="#configurator" className="btn btn-primary">
+                <a
+                  href="#configurator"
+                  className="btn btn-primary"
+                  onClick={() => setTrack(HERO_MODE_TO_TRACK[heroMode])}
+                >
                   {t('hero.primaryCta')}
                 </a>
                 <a
@@ -391,43 +467,6 @@ export default function App() {
                 ref={shadowRef}
                 aria-hidden="true"
               />
-
-              <div
-                className="hero-swatches"
-                role="tablist"
-                aria-label={t('hero.tabsAria')}
-                onKeyDown={(e) =>
-                  handleTabListKeyDown(
-                    e,
-                    heroModeIdx >= 0 ? heroModeIdx : 0,
-                    HERO_MODES.length,
-                    (nextIdx) => setHeroMode(HERO_MODES[nextIdx].id)
-                  )
-                }
-              >
-                {HERO_MODES.map((item) => {
-                  const isActive = heroMode === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      tabIndex={isActive ? 0 : -1}
-                      className={`swatch-btn${isActive ? ' is-active' : ''}`}
-                      aria-selected={isActive}
-                      onClick={() => setHeroMode(item.id)}
-                    >
-                      <span
-                        className="swatch-dot"
-                        style={{ background: item.dot }}
-                      />
-                      <span className="swatch-label">
-                        {t(`hero.tabs.${item.id}.label`)}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
             </div>
           </div>
         </section>
@@ -745,8 +784,8 @@ export default function App() {
 
             <div className="order-panel">
               <h2 className="section-title">{t('configurator.title')}</h2>
-              <p className="order-price" id="configurator-price">
-                {formattedPrice}
+              <p className="order-price" id="configurator-timeline">
+                {formattedTimeline}
               </p>
 
               <div className="config-group">
@@ -787,7 +826,7 @@ export default function App() {
                     aria-pressed={scope === 'module'}
                     onClick={() => setScope('module')}
                   >
-                    {t('configurator.scopes.module')}
+                    {scopeOptionOneLabel}
                   </button>
                   <button
                     type="button"
@@ -805,18 +844,18 @@ export default function App() {
               <div className="spec-list">
                 <div className="spec-row">
                   <span className="spec-key">
-                    {t('configurator.specs.stackKey')}
+                    {t('configurator.specs.resultKey')}
                   </span>
                   <span className="spec-val">
-                    {t('configurator.specs.stackVal')}
+                    {t('configurator.specs.resultVal')}
                   </span>
                 </div>
                 <div className="spec-row">
                   <span className="spec-key">
-                    {t('configurator.specs.deployKey')}
+                    {t('configurator.specs.stackKey')}
                   </span>
                   <span className="spec-val">
-                    {t('configurator.specs.deployVal')}
+                    {t('configurator.specs.stackVal')}
                   </span>
                 </div>
                 <div className="spec-row">
@@ -836,8 +875,9 @@ export default function App() {
                 className="btn btn-primary btn-full"
                 id="configurator-telegram-cta"
               >
-                {t('configurator.cta', { price: formattedPrice })}
+                {t('configurator.cta')}
               </a>
+              <p className="order-cta-note">{t('configurator.ctaNote')}</p>
             </div>
           </div>
         </section>

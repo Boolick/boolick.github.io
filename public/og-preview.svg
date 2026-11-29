@@ -10,11 +10,11 @@
   </g>
 
   <!-- Primary Editorial Title -->
-  <text x="96" y="278" fill="#141413" font-family="'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="700" letter-spacing="-0.03em">
-    Веб-продукты и Telegram Mini Apps
+  <text x="96" y="278" fill="#141413" font-family="'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif" font-size="52" font-weight="700" letter-spacing="-0.03em">
+    Сайты для бизнеса и Telegram Mini Apps
   </text>
-  <text x="96" y="346" fill="#6E6D68" font-family="'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif" font-size="28" font-weight="500" letter-spacing="-0.01em">
-    Next.js · Payload CMS · Telegram Stars · Frontend Outsourcing
+  <text x="96" y="346" fill="#6E6D68" font-family="'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif" font-size="27" font-weight="500" letter-spacing="-0.01em">
+    B2B-каталоги · Заявки и оплата в Telegram · Помощь веб-студиям
   </text>
 
   <!-- Bottom Divider & Meta Pills -->
@@ -27,10 +27,10 @@
 
     <rect x="230" y="0" width="246" height="44" rx="22" fill="#F1F0EB" />
     <circle cx="254" cy="22" r="5" fill="#2B5B78" />
-    <text x="270" y="28" fill="#141413" font-family="'Plus Jakarta Sans', 'Manrope', sans-serif" font-size="17" font-weight="600">TG Mini Apps + Stars</text>
+    <text x="270" y="28" fill="#141413" font-family="'Plus Jakarta Sans', 'Manrope', sans-serif" font-size="17" font-weight="600">Сервисы в Telegram</text>
 
     <rect x="492" y="0" width="236" height="44" rx="22" fill="#F1F0EB" />
     <circle cx="516" cy="22" r="5" fill="#3A3F3D" />
-    <text x="532" y="28" fill="#141413" font-family="'Plus Jakarta Sans', 'Manrope', sans-serif" font-size="17" font-weight="600">Субподряд студиям</text>
+    <text x="532" y="28" fill="#141413" font-family="'Plus Jakarta Sans', 'Manrope', sans-serif" font-size="17" font-weight="600">Для веб-студий</text>
   </g>
 </svg>

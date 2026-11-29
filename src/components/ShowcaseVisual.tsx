@@ -35,7 +35,7 @@ export function ShowcaseVisual({ slideIndex }: ShowcaseVisualProps) {
         <circle cx="150" cy="50" r="4.5" fill="var(--illus-dot)" />
         <rect x="186" y="42" width="180" height="16" rx="8" fill="var(--illus-pill-muted)" />
         <rect x="742" y="40" width="104" height="20" rx="10" fill="var(--accent)" fillOpacity="0.16" stroke="var(--accent)" strokeOpacity="0.4" strokeWidth="1" />
-        <text x="794" y="54" textAnchor="middle" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="10.5" fontWeight="600">PAYLOAD CMS</text>
+        <text x="794" y="54" textAnchor="middle" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="10.5" fontWeight="600">B2B CATALOG</text>
 
         {/* Sidebar filter column */}
         <rect x="116" y="96" width="152" height="142" rx="14" fill="var(--illus-stone-lo)" fillOpacity="0.65" stroke="var(--illus-stroke-soft)" strokeWidth="1" />
@@ -201,7 +201,7 @@ export function DeliveryVisual({ variant }: DeliveryVisualProps) {
         <circle cx="248" cy="214" r="8" fill="#2B5B78" />
         <circle cx="336" cy="214" r="9" fill="var(--accent)" />
         <rect x="272" y="102" width="112" height="22" rx="11" fill="var(--illus-pill-muted)" />
-        <text x="328" y="117" textAnchor="middle" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="10.5" fontWeight="600">PR · MODULE</text>
+        <text x="328" y="117" textAnchor="middle" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="10.5" fontWeight="600">INTEGRATION</text>
         <rect x="112" y="240" width="144" height="8" rx="4" fill="var(--illus-bar-soft)" />
       </svg>
     );
@@ -229,7 +229,7 @@ export function DeliveryVisual({ variant }: DeliveryVisualProps) {
       <rect x="302" y="112" width="92" height="128" rx="14" fill="var(--accent)" fillOpacity="0.14" stroke="var(--accent)" strokeOpacity="0.45" strokeWidth="1.2" />
       <circle cx="348" cy="156" r="18" fill="var(--accent)" />
       <path d="M341 156L346 161L356 151" stroke="var(--accent-text)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="348" y="208" textAnchor="middle" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="10.5" fontWeight="600">DOCKER VPS</text>
+      <text x="348" y="208" textAnchor="middle" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="10.5" fontWeight="600">LIVE LAUNCH</text>
     </svg>
   );
 }

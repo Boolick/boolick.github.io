@@ -65,3 +65,4 @@ npm run preview
 - **Тексты, тарифы и кейсы:** `src/locales/ru.ts` и `src/locales/en.ts`
 - **Ссылки, контакты и логика оценки:** `src/App.tsx`
 - **Векторные схемы витрины и блока форматов:** `src/components/ShowcaseVisual.tsx` и `src/components/HeroMockup.tsx` (при желании схемы в витрине можно заменить на реальные скриншоты проектов в `public/`)
+

@@ -4,38 +4,61 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>Александр Булло — Веб-продукты и Telegram Mini Apps</title>
+    <style id="critical-theme">
+      :root {
+        color-scheme: light;
+        --bg: #f3f6f4;
+        --text-primary: #111614;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+        --bg: #161615;
+        --text-primary: #f4f3ee;
+      }
+      html,
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--text-primary);
+        font-family: 'Plus Jakarta Sans Variable', 'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      html.js-boot #root > .seo-fallback {
+        display: none;
+      }
+    </style>
+    <script id="theme-boot">(function(){var d=document.documentElement;d.classList.add('js-boot');try{var t=localStorage.getItem('alexander_bullo_theme');if(t==='dark'||t==='light'){d.setAttribute('data-theme',t);d.style.colorScheme=t;}var l=localStorage.getItem('alexander_bullo_locale');if(l==='ru'||l==='en'){d.lang=l;}}catch(e){}})();</script>
+    <title>Александр Булло — Сайты для бизнеса и Telegram Mini Apps</title>
     <meta
       name="description"
-      content="Разработка быстрых B2B-сайтов и каталогов на Next.js и Payload CMS, интеграция оплаты Telegram Stars и фронтенд на субподряд для студий."
+      content="Разрабатываю быстрые сайты, B2B-каталоги и сервисы внутри Telegram. Прямая работа с инженером, понятные сроки, передача кода и сервера вам."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Александр Булло" />
     <meta
       property="og:title"
-      content="Александр Булло — Веб-продукты и Telegram Mini Apps"
+      content="Александр Булло — Сайты для бизнеса и Telegram Mini Apps"
     />
     <meta
       property="og:description"
-      content="B2B-каталоги на Next.js и Payload CMS, оплата в Telegram Stars и фронтенд на субподряд для студий."
+      content="Помогаю запускать быстрые B2B-каталоги, приём заявок и оплат внутри Telegram — с понятными сроками и прямой связью без посредников."
     />
     <meta property="og:image" content="./og-preview.svg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Александр Булло — Веб-продукты и Telegram Mini Apps"
+      content="Александр Булло — Сайты для бизнеса и Telegram Mini Apps"
     />
     <meta
       name="twitter:description"
-      content="B2B-каталоги на Next.js и Payload CMS, оплата в Telegram Stars и фронтенд на субподряд для студий."
+      content="Помогаю запускать быстрые B2B-каталоги, приём заявок и оплат внутри Telegram — с понятными сроками и прямой связью без посредников."
     />
     <meta name="twitter:image" content="./og-preview.svg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
-        "name": "Александр Булло — Веб-разработка и Telegram Mini Apps",
-        "description": "Разработка быстрых B2B-сайтов и каталогов на Next.js и Payload CMS, интеграция оплаты Telegram Stars и фронтенд на субподряд для студий.",
+        "name": "Александр Булло — Сайты для бизнеса и Telegram Mini Apps",
+        "description": "Разрабатываю быстрые сайты, B2B-каталоги и сервисы внутри Telegram. Прямая работа с инженером, понятные сроки, передача кода и сервера вам.",
         "image": "./og-preview.svg",
         "sameAs": [
           "https://github.com/Boolick",
@@ -43,83 +66,88 @@
         ]
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="ai-catalog" href="./.well-known/ai-catalog.json" type="application/json" />
     <link rel="ard" href="./.well-known/ard.json" type="application/json" />
   </head>
   <body>
     <div id="root">
-      <main class="container">
+      <main class="container seo-fallback">
         <section>
           <h1>
-            Александр Булло — Делаю быстрые веб-продукты и Telegram Mini Apps / Alexander Bullo — I build fast web products &amp; Telegram Mini Apps.
+            Александр Булло — Разрабатываю сайты для бизнеса и сервисы в Telegram / Alexander Bullo — Business Websites &amp; Telegram Mini Apps.
           </h1>
-          <p>
-            B2B-каталоги на Next.js и Payload CMS, оплата в Telegram Stars и фронтенд на субподряд для студий. / B2B catalogs on Next.js &amp; Payload CMS, Telegram Stars payments, and reliable frontend outsourcing for studios.
-          </p>
+          <ul>
+            <li>
+              <strong>Каталог для бизнеса / Business Catalog:</strong> Быстрый сайт с удобной панелью управления: менеджеры сами обновляют товары и цены без программиста, а заявки сразу приходят в Telegram. Запуск за 7–10 дней на вашем сервере. / Fast website with an intuitive admin panel: your team updates products and prices without a developer, and inquiries arrive straight in Telegram. Launched in 7–10 days on your server.
+            </li>
+            <li>
+              <strong>Сервис в Telegram / Telegram Service:</strong> Telegram Mini Apps для записи на услуги, бронирования, мини-витрин и приёма оплат через Telegram Stars. Клиентам не нужно ничего скачивать — всё работает прямо внутри мессенджера. / Telegram Mini Apps for booking, service catalogs, client portals, and native Telegram Stars payments. Nothing for customers to download — everything works seamlessly inside Telegram.
+            </li>
+            <li>
+              <strong>Для веб-студий / For Web Studios:</strong> Подключаюсь к клиентским проектам на React, Next.js и TypeScript: работаю по макетам и ТЗ, соблюдаю архитектуру репозитория (FSD) и сдаю задачи в срок без микроменеджмента. / Plugging into client projects on React, Next.js, and TypeScript: working directly from Figma and specs, following repository architecture (FSD), and delivering on time without hand-holding.
+            </li>
+          </ul>
           <p>
             <a href="https://t.me/AlexanderBullo" target="_blank" rel="noopener noreferrer">Telegram — @AlexanderBullo</a> ·
-            <a href="https://dkmline.by" target="_blank" rel="noopener noreferrer">dkmline.by ↗</a> ·
+            <a href="https://dkmline.by" target="_blank" rel="noopener noreferrer">Кейс dkmline.by ↗</a> ·
             <a href="https://github.com/Boolick" target="_blank" rel="noopener noreferrer">GitHub</a>
           </p>
         </section>
 
         <section>
-          <h2>Точечно в задачу или продукт под ключ / Targeted sprint or turnkey product</h2>
+          <h2>Подключусь к текущему проекту или запущу с нуля / Join your existing product or launch from scratch</h2>
           <p>
-            Подключаюсь к вашему коду и архитектуре или собираю сервис с нуля — с деплоем в Docker на ваш сервер. / I plug directly into your existing codebase or build a product from scratch — shipped with Docker on your own server.
+            Работаю напрямую, без менеджеров и лишних звеньев. Фиксирую объём до старта, а готовый код и сервер полностью остаются у вас. / I work directly with you — no account managers or middlemen. Scope is agreed upfront, and all source code and infrastructure stay fully yours.
           </p>
           <dl>
-            <dt>Интеграция / Спринт (Sprint / Integration)</dt>
-            <dd>2–3 дня (2–3 days) — Интеграция Stars и модулей (Stars &amp; module integration)</dd>
-            <dt>Продукт под ключ (Turnkey Product)</dt>
-            <dd>7–10 дней (7–10 days) — B2B-каталог или MVP (B2B catalog or MVP)</dd>
+            <dt>Доработка и интеграции (Updates &amp; Integrations)</dt>
+            <dd>2–3 дня (2–3 days) — Подключение оплаты и модулей (Payments &amp; module integration)</dd>
+            <dt>Запуск под ключ (Turnkey Launch)</dt>
+            <dd>7–10 дней (7–10 days) — Запуск каталога или сервиса (Catalog or service launch)</dd>
           </dl>
         </section>
 
         <section>
           <h2>Кейсы и направления работы / Selected Work &amp; Formats</h2>
           <dl>
-            <dt>01 — B2B-каталог dkmline.by (dkmline.by B2B Catalog)</dt>
+            <dt>01 — B2B-каталог для dkmline.by (B2B Catalog for dkmline.by)</dt>
             <dd>
-              Коммерческий каталог промышленной тары на Next.js и Payload CMS. Заявки с сайта сразу уходят в Telegram-бот, проект развёрнут в Docker. / Live B2B industrial container catalog built with Next.js &amp; Payload CMS. Quote requests route straight to a Telegram bot, deployed via Docker.
-              <a href="https://dkmline.by" target="_blank" rel="noopener noreferrer">dkmline.by ↗</a>
+              Рабочий коммерческий каталог промышленной тары. Сайт быстро открывается на любых устройствах, менеджеры самостоятельно обновляют ассортимент, а заявки уходят сразу в Telegram. Работает на сервере заказчика (Next.js, Payload CMS, Docker). / Production industrial container catalog built for speed on any device. Managers update products independently, quote requests go straight to Telegram, and the platform runs on the client’s own server (Next.js, Payload CMS, Docker).
+              <a href="https://dkmline.by" target="_blank" rel="noopener noreferrer">Открыть dkmline.by ↗</a>
             </dd>
-            <dt>02 — Telegram Mini Apps и Stars (Telegram Mini Apps &amp; Stars)</dt>
+            <dt>02 — Telegram Mini Apps и оплата Stars (Telegram Mini Apps &amp; Stars Payments)</dt>
             <dd>
-              Собираю мини-приложения под ключ и встраиваю нативную оплату в Telegram Stars за 2–3 дня. / Turnkey Mini Apps and native Telegram Stars payment integration delivered in 2–3 days.
+              Запускаю сервисы и личные кабинеты внутри Telegram, где не нужно устанавливать отдельное приложение. Подключаю нативную оплату через Telegram Stars за 2–3 дня — удобно для подписок, цифровых услуг и быстрых продаж. / I build services and client portals directly inside Telegram — no separate app install required. Native Telegram Stars payment integration delivered in 2–3 days for subscriptions, digital services, and fast checkout.
             </dd>
-            <dt>03 — Субподряд для веб-студий (Frontend Outsourcing for Studios)</dt>
+            <dt>03 — Усиление команд и веб-студий (Frontend Capacity for Web Studios)</dt>
             <dd>
-              Подключаюсь к задачам на React, Next.js, TypeScript и FSD по фиксу или почасовке. Работаю напрямую с лидом или основателем. / Jumping into React, Next.js, TypeScript &amp; FSD projects on fixed or hourly terms. Direct communication with founders or tech leads.
+              Подключаюсь к клиентским и продуктовым задачам на React, Next.js, TypeScript и FSD — на фиксированный объём или в формате спринтов. Напрямую взаимодействую с основателем или техлидом, соблюдаю стандарты репозитория и сроки. / Plugging into client and product teams with React, Next.js, TypeScript, and FSD on fixed-scope tasks or dedicated sprints. Direct communication with founders or tech leads, adhering strictly to repo standards and deadlines.
             </dd>
           </dl>
         </section>
 
         <section>
-          <h2>Оценка задачи / Project Estimator</h2>
+          <h2>Ориентир по срокам / Timeline Estimate</h2>
           <dl>
-            <dt>B2B-сайт / Каталог (B2B Site / Catalog)</dt>
-            <dd>$500 (Модуль / Интеграция · Module / Integration) — $700 (Под ключ MVP · Turnkey MVP)</dd>
-            <dt>TG Mini App / Stars</dt>
-            <dd>$200 (Модуль / Интеграция · Module / Integration) — $400 (Под ключ MVP · Turnkey MVP)</dd>
-            <dt>Аутсорс для студии (Agency Outsourcing)</dt>
-            <dd>$15/h (Модуль / Интеграция или Full-time спринт · Module / Integration or Full-time Sprint)</dd>
-            <dt>Стек / Stack</dt>
-            <dd>React, Next.js, TypeScript, Payload CMS</dd>
-            <dt>Деплой / Deploy</dt>
-            <dd>Docker на ваш VPS + Git / Docker on your VPS + Git</dd>
-            <dt>Оплата / Billing</dt>
-            <dd>USDT или безнал / USDT or bank invoice</dd>
+            <dt>Сайт / B2B-каталог (Website / B2B Catalog)</dt>
+            <dd>3–5 дней (Доработка / Интеграция · Updates / Integration) — 7–10 дней (Запуск под ключ · Turnkey Launch)</dd>
+            <dt>Telegram Mini App / Stars</dt>
+            <dd>2–3 дня (Доработка / Интеграция · Updates / Integration) — 5–8 дней (Запуск под ключ · Turnkey Launch)</dd>
+            <dt>Помощь веб-студии (Web Studio Support)</dt>
+            <dd>Старт за 1–2 дня (Точечные задачи · Targeted Tasks) — Спринт от 1 недели (Выделенный спринт · Dedicated Sprint)</dd>
+            <dt>Передача / Handover</dt>
+            <dd>Полный доступ к коду и запуск на вашем сервере / Full source code ownership &amp; deployment to your server</dd>
+            <dt>Технологии / Tech Stack</dt>
+            <dd>React, Next.js, TypeScript, Payload CMS, Docker</dd>
+            <dt>Условия / Terms</dt>
+            <dd>Договор и безналичный расчёт; иные способы — по согласованию / Contract &amp; bank invoice; flexible payment options on request</dd>
           </dl>
           <p>
-            <a href="https://t.me/AlexanderBullo" target="_blank" rel="noopener noreferrer">Обсудить в Telegram / Discuss on Telegram — https://t.me/AlexanderBullo</a>
+            Можно без готового ТЗ — разберём задачу, предложу решение и назову точный бюджет и сроки. Отвечу в течение дня. / No formal spec needed — we will walk through your goals, outline the best approach, and confirm budget and dates. I reply within the day.
+          </p>
+          <p>
+            <a href="https://t.me/AlexanderBullo" target="_blank" rel="noopener noreferrer">Обсудить задачу в Telegram / Discuss Project on Telegram — https://t.me/AlexanderBullo</a>
           </p>
         </section>
       </main>

@@ -1,39 +1,8 @@
-@font-face {
-  font-family: 'DM Sans';
-  src: url('../assets/fonts/DMSans-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'DM Sans';
-  src: url('../assets/fonts/DMSans-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'DM Sans';
-  src: url('../assets/fonts/DMSans-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'DM Mono';
-  src: url('../assets/fonts/DMMono-Regular.ttf') format('truetype');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  --font-display: 'Plus Jakarta Sans', 'Manrope', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', 'Manrope', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'DM Mono', 'IBM Plex Mono', monospace;
+  color-scheme: light;
+  --font-display: 'Plus Jakarta Sans Variable', 'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -76,6 +45,7 @@
 }
 
 :root[data-theme='dark'] {
+  color-scheme: dark;
   /* Dark Theme: Warm Matte Charcoal & Lifted Sage (WCAG AA/AAA) */
   --bg: #161615;
   --bg-surface: #20201E;
@@ -141,6 +111,9 @@ body {
   color: var(--text-primary);
   overflow-x: clip;
   padding-top: 64px;
+}
+
+html.theme-ready body {
   transition: background-color 260ms var(--ease-out), color 260ms var(--ease-out);
 }
 
@@ -422,12 +395,31 @@ a:focus-visible {
   text-wrap: balance;
 }
 
-.hero-sub {
-  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+.hero-sub-stack {
+  display: grid;
+  margin-bottom: 30px;
+  max-width: 48ch;
+}
+
+.hero-sub-item {
+  grid-area: 1 / 1;
+  font-size: clamp(0.95rem, 1.15vw, 1.06rem);
   color: var(--text-secondary);
-  line-height: 1.48;
-  margin-bottom: 34px;
-  max-width: 44ch;
+  line-height: 1.52;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out), visibility 220ms;
+}
+
+.hero-sub-item.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  user-select: auto;
 }
 
 .hero-actions {
@@ -508,12 +500,13 @@ a:focus-visible {
 .hero-swatches {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 6px;
-  margin-top: 18px;
-  padding: 5px;
+  width: fit-content;
   max-width: 100%;
+  margin: 0 0 18px;
+  padding: 5px;
   border-radius: 24px;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
@@ -1148,6 +1141,15 @@ a:focus-visible {
   text-align: right;
 }
 
+.order-cta-note {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-align: center;
+  text-wrap: balance;
+}
+
 /* Minimal Single-Line Footer */
 .site-footer {
   position: relative;
@@ -1198,7 +1200,12 @@ a:focus-visible {
     margin-inline: auto;
   }
 
-  .hero-sub {
+  .hero-swatches {
+    margin-inline: auto;
+    justify-content: center;
+  }
+
+  .hero-sub-stack {
     margin-inline: auto;
   }
 
@@ -1223,8 +1230,8 @@ a:focus-visible {
     padding: 28px 0 40px;
   }
 
-  .hero-sub {
-    margin-bottom: 28px;
+  .hero-sub-stack {
+    margin-bottom: 24px;
   }
 
   .hero-visual-card {
@@ -1336,7 +1343,8 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 
-  .flask-tilt-wrap {
+  .flask-tilt-wrap,
+  .hero-sub-item {
     transform: none !important;
   }
 }
