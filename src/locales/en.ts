@@ -33,6 +33,10 @@ export const en = {
         label: 'Telegram Service',
         subheadline:
           'Telegram Mini Apps for booking, service catalogs, client portals, and native Telegram Stars payments. Nothing for customers to download — everything works seamlessly inside Telegram.',
+        proofTgLabel: 'Explore Live Takt Demo ↗',
+        proofTgAria: 'Open live Takt demo in Telegram Mini App in a new tab',
+        proofWebLabel: 'Web Version ↗',
+        proofWebAria: 'Open Takt web demo in browser in a new tab',
       },
       outsource: {
         label: 'For Web Studios',
@@ -104,8 +108,14 @@ export const en = {
       },
       stars: {
         index: '02',
-        title: 'Telegram Mini Apps & Stars Payments',
-        text: 'I build services and client portals directly inside Telegram — no separate app install required. Native Telegram Stars payment integration delivered in 2–3 days for subscriptions, digital services, and fast checkout.',
+        title: 'Telegram Mini App — Takt Demo & Stars Payments',
+        text: 'Live demo of a direct booking, rental, and local events system inside Telegram (zero app install): client storefront, double-booking protection, and an integrated owner cabinet. Native Telegram Stars payment integration delivered in 2–3 days.',
+        caption:
+          'Interactive sandbox: client storefront and owner cabinet are open without registration.',
+        tgLabel: 'Open in Telegram ↗',
+        tgAria: 'Open Takt demo in Telegram Mini App in a new tab',
+        webLabel: 'Web Demo in Browser ↗',
+        webAria: 'Open Takt web demo in browser in a new tab',
       },
       outsource: {
         index: '03',
@@ -168,5 +178,11 @@ export const en = {
     separator: ' · ',
     github: 'GitHub',
     telegram: 'Telegram',
+    dkmline: 'dkmline.by',
+    dkmlineAria: 'Open case study dkmline.by in a new tab',
+    taktTg: 'Takt Mini App',
+    taktTgAria: 'Open Takt Mini App in Telegram in a new tab',
+    taktWeb: 'Takt Web Demo',
+    taktWebAria: 'Open Takt web demo in browser in a new tab',
   },
 } as const;

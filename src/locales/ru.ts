@@ -33,6 +33,10 @@ export const ru = {
         label: 'Сервис в Telegram',
         subheadline:
           'Telegram Mini Apps для записи на услуги, бронирования, мини-витрин и приёма оплат через Telegram Stars. Клиентам не нужно ничего скачивать — всё работает прямо внутри мессенджера.',
+        proofTgLabel: 'Посмотреть живое демо Takt ↗',
+        proofTgAria: 'Открыть живое демо Takt в Telegram Mini App в новой вкладке',
+        proofWebLabel: 'Веб-версия ↗',
+        proofWebAria: 'Открыть веб-демо Takt в браузере в новой вкладке',
       },
       outsource: {
         label: 'Для веб-студий',
@@ -104,8 +108,14 @@ export const ru = {
       },
       stars: {
         index: '02',
-        title: 'Telegram Mini Apps и оплата Stars',
-        text: 'Запускаю сервисы и личные кабинеты внутри Telegram, где не нужно устанавливать отдельное приложение. Подключаю нативную оплату через Telegram Stars за 2–3 дня — удобно для подписок, цифровых услуг и быстрых продаж.',
+        title: 'Telegram Mini App — демо Takt и оплата Stars',
+        text: 'Живое демо системы прямой записи, аренды и локальных ивентов прямо внутри Telegram (без установки приложения): клиентская витрина, защита от двойных броней и встроенный кабинет владельца. Также подключаю нативную оплату через Telegram Stars за 2–3 дня.',
+        caption:
+          'Интерактивная песочница: витрина клиента и кабинет владельца доступны без регистрации.',
+        tgLabel: 'Открыть в Telegram ↗',
+        tgAria: 'Открыть демо Takt в Telegram Mini App в новой вкладке',
+        webLabel: 'Веб-демо в браузере ↗',
+        webAria: 'Открыть веб-демо Takt в браузере в новой вкладке',
       },
       outsource: {
         index: '03',
@@ -168,5 +178,11 @@ export const ru = {
     separator: ' · ',
     github: 'GitHub',
     telegram: 'Telegram',
+    dkmline: 'dkmline.by',
+    dkmlineAria: 'Открыть кейс dkmline.by в новой вкладке',
+    taktTg: 'Takt Mini App',
+    taktTgAria: 'Открыть Takt Mini App в Telegram в новой вкладке',
+    taktWeb: 'Веб-демо Takt',
+    taktWebAria: 'Открыть веб-демо Takt в браузере в новой вкладке',
   },
 } as const;

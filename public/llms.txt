@@ -7,8 +7,9 @@
 - **Telegram Mini Apps & Stars:** Services and client portals directly inside Telegram, with native Telegram Stars payment integration delivered in 2–3 days.
 - **Web Studio Support:** Plugging directly into product and agency teams with React, Next.js, TypeScript, and Feature-Sliced Design (FSD) on fixed-scope tasks or dedicated sprints.
 
-## Selected Case Study
+## Selected Case Studies
 - [dkmline.by — B2B Industrial Container Catalog](https://dkmline.by): Live commercial B2B catalog where managers update inventory independently and quote requests arrive directly in Telegram, running on the client's server (Next.js, Payload CMS, Docker).
+- [Takt — Telegram Mini App Demo](https://t.me/takt_slots_bot/app) ([Web Demo](https://taktdemo.netlify.app)): Interactive sandbox for direct booking, rentals, and local events inside Telegram with client storefront, double-booking protection, and owner cabinet.
 
 ## Estimated Timelines & Terms
 - **Website / B2B Catalog (`Сайт / B2B-каталог`):** 3–5 days (Updates / Integration) · 7–10 days (Turnkey Launch).
@@ -21,4 +22,6 @@
 ## Contact & Links
 - **Telegram:** https://t.me/AlexanderBullo (@AlexanderBullo)
 - **GitHub:** https://github.com/Boolick
-- **Live Case Study:** https://dkmline.by
+- **Live Case Study (B2B):** https://dkmline.by
+- **Live Demo (Takt Mini App):** https://t.me/takt_slots_bot/app
+- **Live Demo (Takt Web):** https://taktdemo.netlify.app

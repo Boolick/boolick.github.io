@@ -53,6 +53,8 @@ const TRACK_OPTIONS: {
 
 const TELEGRAM_BASE_URL = 'https://t.me/AlexanderBullo';
 const DKMLINE_URL = 'https://dkmline.by';
+const TAKT_TG_URL = 'https://t.me/takt_slots_bot/app';
+const TAKT_WEB_URL = 'https://taktdemo.netlify.app';
 const GITHUB_URL = 'https://github.com/Boolick';
 
 function handleTabListKeyDown(
@@ -420,7 +422,7 @@ export default function App() {
                 {HERO_MODES.map((item) => {
                   const isActive = heroMode === item.id;
                   return (
-                    <p
+                    <div
                       key={item.id}
                       id={`hero-panel-${item.id}`}
                       role="tabpanel"
@@ -428,8 +430,35 @@ export default function App() {
                       aria-hidden={!isActive}
                       className={`hero-sub-item${isActive ? ' is-active' : ''}`}
                     >
-                      {t(`hero.tabs.${item.id}.subheadline`)}
-                    </p>
+                      <p>{t(`hero.tabs.${item.id}.subheadline`)}</p>
+                      {item.id === 'miniapp' && (
+                        <div className="hero-proof-links">
+                          <a
+                            href={TAKT_TG_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="editorial-link hero-proof-link"
+                            tabIndex={isActive ? undefined : -1}
+                            aria-label={t('hero.tabs.miniapp.proofTgAria')}
+                          >
+                            {t('hero.tabs.miniapp.proofTgLabel')}
+                          </a>
+                          <span className="hero-proof-sep" aria-hidden="true">
+                            ·
+                          </span>
+                          <a
+                            href={TAKT_WEB_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="editorial-link hero-proof-link"
+                            tabIndex={isActive ? undefined : -1}
+                            aria-label={t('hero.tabs.miniapp.proofWebAria')}
+                          >
+                            {t('hero.tabs.miniapp.proofWebLabel')}
+                          </a>
+                        </div>
+                      )}
+                    </div>
                   );
                 })}
               </div>
@@ -751,10 +780,35 @@ export default function App() {
                   {t('work.items.stars.index')}
                 </span>
                 <div className="editorial-body">
-                  <h2 className="editorial-title">
-                    {t('work.items.stars.title')}
-                  </h2>
+                  <div className="editorial-head">
+                    <h2 className="editorial-title">
+                      {t('work.items.stars.title')}
+                    </h2>
+                  </div>
                   <p className="editorial-text">{t('work.items.stars.text')}</p>
+                  <p className="editorial-caption">
+                    {t('work.items.stars.caption')}
+                  </p>
+                  <div className="editorial-actions">
+                    <a
+                      href={TAKT_TG_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary editorial-btn"
+                      aria-label={t('work.items.stars.tgAria')}
+                    >
+                      {t('work.items.stars.tgLabel')}
+                    </a>
+                    <a
+                      href={TAKT_WEB_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-ghost editorial-btn"
+                      aria-label={t('work.items.stars.webAria')}
+                    >
+                      {t('work.items.stars.webLabel')}
+                    </a>
+                  </div>
                 </div>
               </article>
 
@@ -887,7 +941,37 @@ export default function App() {
         <div className="container footer-inner">
           <p className="footer-line">
             <span>{t('footer.brandCopy')}</span>
-            <span>{t('footer.separator')}</span>
+            <span aria-hidden="true">{t('footer.separator')}</span>
+            <a
+              href={DKMLINE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+              aria-label={t('footer.dkmlineAria')}
+            >
+              {t('footer.dkmline')}
+            </a>
+            <span aria-hidden="true">{t('footer.separator')}</span>
+            <a
+              href={TAKT_TG_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+              aria-label={t('footer.taktTgAria')}
+            >
+              {t('footer.taktTg')}
+            </a>
+            <span aria-hidden="true">{t('footer.separator')}</span>
+            <a
+              href={TAKT_WEB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+              aria-label={t('footer.taktWebAria')}
+            >
+              {t('footer.taktWeb')}
+            </a>
+            <span aria-hidden="true">{t('footer.separator')}</span>
             <a
               href={GITHUB_URL}
               target="_blank"
@@ -896,7 +980,7 @@ export default function App() {
             >
               {t('footer.github')}
             </a>
-            <span>{t('footer.separator')}</span>
+            <span aria-hidden="true">{t('footer.separator')}</span>
             <a
               href={TELEGRAM_BASE_URL}
               target="_blank"
