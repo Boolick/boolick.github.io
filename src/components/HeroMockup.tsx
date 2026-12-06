@@ -1,5 +1,4 @@
 import { useId } from 'react';
-import { useTranslation } from 'react-i18next';
 
 export type HeroMode = 'catalog' | 'miniapp' | 'outsource';
 
@@ -8,7 +7,6 @@ interface HeroMockupProps {
 }
 
 export function HeroMockup({ mode }: HeroMockupProps) {
-  const { t } = useTranslation();
   const uid = useId().replace(/:/g, '');
 
   const id = (name: string) => `${uid}_${name}`;
@@ -17,8 +15,7 @@ export function HeroMockup({ mode }: HeroMockupProps) {
     <div
       className="hero-visual-card"
       data-mode={mode}
-      role="img"
-      aria-label={t(`hero.tabs.${mode}.label`)}
+      aria-hidden="true"
     >
       {/* Tab 1: B2B Catalog — Minimalist Floating Browser & 3 Matte Product Tiles + Telegram Accent */}
       <div

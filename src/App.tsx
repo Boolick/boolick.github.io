@@ -5,7 +5,7 @@ import Lenis from 'lenis';
 import { setAppLanguage, type SupportedLocale } from './i18n';
 import { initHeroCanvas } from './webgl/heroCanvas';
 import { HeroMockup, type HeroMode } from './components/HeroMockup';
-import { DeliveryVisual, ShowcaseVisual } from './components/ShowcaseVisual';
+import { ShowcaseVisual } from './components/ShowcaseVisual';
 
 type TrackId = 'b2b' | 'miniapp' | 'outsource';
 type ScopeId = 'module' | 'turnkey';
@@ -41,6 +41,12 @@ const HERO_MODE_TO_TRACK: Record<HeroMode, TrackId> = {
   outsource: 'outsource',
 };
 
+const HERO_MODE_TO_SLIDE: Record<HeroMode, number> = {
+  catalog: 0,
+  miniapp: 2,
+  outsource: 3,
+};
+
 const TRACK_OPTIONS: {
   id: TrackId;
   visualMode: HeroMode;
@@ -56,6 +62,13 @@ const DKMLINE_URL = 'https://dkmline.by';
 const TAKT_TG_URL = 'https://t.me/takt_slots_bot/app';
 const TAKT_WEB_URL = 'https://taktdemo.netlify.app';
 const GITHUB_URL = 'https://github.com/Boolick';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/alexanderbullo/';
+
+const HERO_SECONDARY_HREF: Record<HeroMode, string> = {
+  catalog: DKMLINE_URL,
+  miniapp: TAKT_TG_URL,
+  outsource: GITHUB_URL,
+};
 
 function handleTabListKeyDown(
   e: KeyboardEvent<HTMLDivElement>,
@@ -120,6 +133,15 @@ export default function App() {
   }, [currentLang, t]);
 
   useEffect(() => {
+    const rootEl = document.documentElement;
+    rootEl.classList.remove('js-boot');
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        rootEl.classList.add('theme-ready');
+      });
+    });
+
     const prefersReduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
@@ -184,6 +206,8 @@ export default function App() {
     }
 
     return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
       cleanupHeroGl();
       if (tiltTicker) gsap.ticker.remove(tiltTicker);
       if (lenisTicker) gsap.ticker.remove(lenisTicker);
@@ -216,6 +240,7 @@ export default function App() {
   const selectHeroMode = (mode: HeroMode) => {
     setHeroMode(mode);
     setTrack(HERO_MODE_TO_TRACK[mode]);
+    setShowcaseIdx(HERO_MODE_TO_SLIDE[mode]);
   };
 
   const heroModeIdx = HERO_MODES.findIndex((item) => item.id === heroMode);
@@ -245,9 +270,17 @@ export default function App() {
     timeline: formattedTimeline,
   });
   const configuratorTelegramHref = `${TELEGRAM_BASE_URL}?text=${encodeURIComponent(prefillText)}`;
+  const headerTelegramHref = `${TELEGRAM_BASE_URL}?text=${encodeURIComponent(t('header.telegramPrefill'))}`;
+  const newTabNotice = (
+    <span className="visually-hidden"> ({t('common.opensInNewTab')})</span>
+  );
 
   return (
     <>
+      <a href="#main" className="skip-link">
+        {t('common.skipToContent')}
+      </a>
+
       <div className="grain-overlay" aria-hidden="true" />
 
       <header className="site-header" id="site-header">
@@ -295,6 +328,7 @@ export default function App() {
             <button
               type="button"
               className="lang-toggle"
+              lang={t('header.langTarget')}
               aria-label={t('header.langAria')}
               onClick={toggleLanguage}
             >
@@ -353,19 +387,19 @@ export default function App() {
             </button>
 
             <a
-              href={TELEGRAM_BASE_URL}
+              href={headerTelegramHref}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary btn-sm header-cta"
-              aria-label={t('header.telegramAria')}
             >
               {t('header.telegramCta')}
+              {newTabNotice}
             </a>
           </nav>
         </div>
       </header>
 
-      <main>
+      <main id="main">
         {/* SECTION 1: Open 2-Column Hero */}
         <section id="hero" className="page-section hero-section">
           <canvas
@@ -434,27 +468,28 @@ export default function App() {
                       {item.id === 'miniapp' && (
                         <div className="hero-proof-links">
                           <a
-                            href={TAKT_TG_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="editorial-link hero-proof-link"
-                            tabIndex={isActive ? undefined : -1}
-                            aria-label={t('hero.tabs.miniapp.proofTgAria')}
-                          >
-                            {t('hero.tabs.miniapp.proofTgLabel')}
-                          </a>
-                          <span className="hero-proof-sep" aria-hidden="true">
-                            ·
-                          </span>
-                          <a
                             href={TAKT_WEB_URL}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="editorial-link hero-proof-link"
                             tabIndex={isActive ? undefined : -1}
-                            aria-label={t('hero.tabs.miniapp.proofWebAria')}
                           >
                             {t('hero.tabs.miniapp.proofWebLabel')}
+                            {newTabNotice}
+                          </a>
+                        </div>
+                      )}
+                      {item.id === 'outsource' && (
+                        <div className="hero-proof-links">
+                          <a
+                            href={LINKEDIN_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="editorial-link hero-proof-link"
+                            tabIndex={isActive ? undefined : -1}
+                          >
+                            {t('hero.tabs.outsource.proofLinkedinLabel')}
+                            {newTabNotice}
                           </a>
                         </div>
                       )}
@@ -472,13 +507,13 @@ export default function App() {
                   {t('hero.primaryCta')}
                 </a>
                 <a
-                  href={DKMLINE_URL}
+                  href={HERO_SECONDARY_HREF[heroMode]}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-ghost"
-                  aria-label={t('hero.secondaryCtaAria')}
                 >
-                  {t('hero.secondaryCta')}
+                  {t(`hero.tabs.${heroMode}.secondaryCtaLabel`)}
+                  {newTabNotice}
                 </a>
               </div>
             </div>
@@ -527,10 +562,16 @@ export default function App() {
             >
               <ShowcaseVisual slideIndex={showcaseIdx} />
 
-              <div className="showcase-mock-caption">
-                <h2 className="showcase-mock-title">
+              <div
+                id="showcase-panel"
+                role="tabpanel"
+                aria-labelledby={`showcase-tab-${showcaseIdx}`}
+                aria-live="polite"
+                className="showcase-mock-caption"
+              >
+                <p className="showcase-mock-title">
                   {t(`showcase.slides.${showcaseIdx}.title`)}
-                </h2>
+                </p>
                 <p className="showcase-mock-sub">
                   {t(`showcase.slides.${showcaseIdx}.subtitle`)}
                 </p>
@@ -550,10 +591,12 @@ export default function App() {
                 {[0, 1, 2, 3].map((idx) => (
                   <button
                     key={idx}
+                    id={`showcase-tab-${idx}`}
                     type="button"
                     role="tab"
                     tabIndex={showcaseIdx === idx ? 0 : -1}
                     aria-selected={showcaseIdx === idx}
+                    aria-controls="showcase-panel"
                     aria-label={t('showcase.slideAria', { num: idx + 1 })}
                     className={`showcase-dash-btn${
                       showcaseIdx === idx ? ' is-active' : ''
@@ -605,15 +648,21 @@ export default function App() {
               }}
               onPointerCancel={() => setIsDraggingSlider(false)}
             >
-              {/* Bottom / Right Layer: Turnkey Product */}
+              {/* Bottom / Right Layer: Manager Admin Panel */}
               <div className="delivery-layer delivery-layer-turnkey">
                 <span className="delivery-corner-badge is-right">
                   {t('delivery.pills.1')}
                 </span>
-                <DeliveryVisual variant="turnkey" />
+                <img
+                  src="/screenshots/compare__dkmline__right-admin.webp"
+                  alt={t('delivery.imageAlts.1')}
+                  loading="lazy"
+                  decoding="async"
+                  className="delivery-screenshot"
+                />
               </div>
 
-              {/* Top / Left Layer: Sprint / Integration (Clipped via clip-path) */}
+              {/* Top / Left Layer: Customer Storefront (Clipped via clip-path) */}
               <div
                 className="delivery-layer delivery-layer-sprint"
                 style={{
@@ -623,7 +672,13 @@ export default function App() {
                 <span className="delivery-corner-badge is-left">
                   {t('delivery.pills.0')}
                 </span>
-                <DeliveryVisual variant="sprint" />
+                <img
+                  src="/screenshots/compare__dkmline__left-storefront.webp"
+                  alt={t('delivery.imageAlts.0')}
+                  loading="lazy"
+                  decoding="async"
+                  className="delivery-screenshot"
+                />
               </div>
 
               {/* Tactile Vertical Handle */}
@@ -692,10 +747,12 @@ export default function App() {
                   return (
                     <button
                       key={idx}
+                      id={`delivery-tab-${idx}`}
                       type="button"
                       role="tab"
                       tabIndex={isActive ? 0 : -1}
                       aria-selected={isActive}
+                      aria-controls="delivery-panel"
                       className={`pill-option delivery-pill${
                         isActive ? ' is-active' : ''
                       }`}
@@ -713,7 +770,12 @@ export default function App() {
                 })}
               </div>
 
-              <p className="delivery-status-caption">
+              <p
+                id="delivery-panel"
+                role="tabpanel"
+                aria-labelledby={`delivery-tab-${deliveryIdx}`}
+                className="delivery-status-caption"
+              >
                 {t(`delivery.modeDescriptions.${deliveryIdx}`)}
               </p>
 
@@ -721,14 +783,11 @@ export default function App() {
                 {([0, 1] as const).map((idx) => {
                   const isActive = deliveryIdx === idx;
                   return (
-                    <button
+                    <div
                       key={idx}
-                      type="button"
-                      aria-pressed={isActive}
                       className={`delivery-metric-item${
                         isActive ? ' is-active' : ''
                       }`}
-                      onClick={() => selectDeliveryMode(idx)}
                     >
                       <span className="delivery-metric-value">
                         {t(`delivery.metrics.${idx}.value`)}
@@ -736,7 +795,7 @@ export default function App() {
                       <span className="delivery-metric-label">
                         {t(`delivery.metrics.${idx}.label`)}
                       </span>
-                    </button>
+                    </div>
                   );
                 })}
               </div>
@@ -751,6 +810,7 @@ export default function App() {
           aria-label={t('work.ariaLabel')}
         >
           <div className="container">
+            <h2 className="visually-hidden">{t('work.sectionTitle')}</h2>
             <div className="editorial-list">
               <article className="editorial-row">
                 <span className="editorial-index">
@@ -758,17 +818,17 @@ export default function App() {
                 </span>
                 <div className="editorial-body">
                   <div className="editorial-head">
-                    <h2 className="editorial-title">
+                    <h3 className="editorial-title">
                       {t('work.items.dkm.title')}
-                    </h2>
+                    </h3>
                     <a
                       href={DKMLINE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="editorial-link"
-                      aria-label={t('work.items.dkm.linkAria')}
                     >
                       {t('work.items.dkm.linkLabel')}
+                      {newTabNotice}
                     </a>
                   </div>
                   <p className="editorial-text">{t('work.items.dkm.text')}</p>
@@ -781,9 +841,9 @@ export default function App() {
                 </span>
                 <div className="editorial-body">
                   <div className="editorial-head">
-                    <h2 className="editorial-title">
+                    <h3 className="editorial-title">
                       {t('work.items.stars.title')}
-                    </h2>
+                    </h3>
                   </div>
                   <p className="editorial-text">{t('work.items.stars.text')}</p>
                   <p className="editorial-caption">
@@ -795,18 +855,18 @@ export default function App() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-primary editorial-btn"
-                      aria-label={t('work.items.stars.tgAria')}
                     >
                       {t('work.items.stars.tgLabel')}
+                      {newTabNotice}
                     </a>
                     <a
                       href={TAKT_WEB_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-ghost editorial-btn"
-                      aria-label={t('work.items.stars.webAria')}
                     >
                       {t('work.items.stars.webLabel')}
+                      {newTabNotice}
                     </a>
                   </div>
                 </div>
@@ -817,9 +877,20 @@ export default function App() {
                   {t('work.items.outsource.index')}
                 </span>
                 <div className="editorial-body">
-                  <h2 className="editorial-title">
-                    {t('work.items.outsource.title')}
-                  </h2>
+                  <div className="editorial-head">
+                    <h3 className="editorial-title">
+                      {t('work.items.outsource.title')}
+                    </h3>
+                    <a
+                      href={GITHUB_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="editorial-link"
+                    >
+                      {t('work.items.outsource.linkLabel')}
+                      {newTabNotice}
+                    </a>
+                  </div>
                   <p className="editorial-text">
                     {t('work.items.outsource.text')}
                   </p>
@@ -838,15 +909,25 @@ export default function App() {
 
             <div className="order-panel">
               <h2 className="section-title">{t('configurator.title')}</h2>
-              <p className="order-price" id="configurator-timeline">
+              <p
+                className="order-price"
+                id="configurator-timeline"
+                aria-live="polite"
+                aria-atomic="true"
+              >
                 {formattedTimeline}
               </p>
 
               <div className="config-group">
-                <span className="config-label">
+                <span className="config-label" id="configurator-track-label">
                   {t('configurator.trackLabel')}
                 </span>
-                <div className="option-row" id="configurator-track-row">
+                <div
+                  className="option-row"
+                  id="configurator-track-row"
+                  role="group"
+                  aria-labelledby="configurator-track-label"
+                >
                   {TRACK_OPTIONS.map((opt) => (
                     <button
                       key={opt.id}
@@ -868,10 +949,15 @@ export default function App() {
               </div>
 
               <div className="config-group">
-                <span className="config-label">
+                <span className="config-label" id="configurator-scope-label">
                   {t('configurator.scopeLabel')}
                 </span>
-                <div className="option-row" id="configurator-scope-row">
+                <div
+                  className="option-row"
+                  id="configurator-scope-row"
+                  role="group"
+                  aria-labelledby="configurator-scope-label"
+                >
                   <button
                     type="button"
                     className={`pill-option${
@@ -898,26 +984,26 @@ export default function App() {
               <div className="spec-list">
                 <div className="spec-row">
                   <span className="spec-key">
-                    {t('configurator.specs.resultKey')}
+                    {t(`configurator.trackSpecs.${track}.resultKey`)}
                   </span>
                   <span className="spec-val">
-                    {t('configurator.specs.resultVal')}
+                    {t(`configurator.trackSpecs.${track}.resultVal`)}
                   </span>
                 </div>
                 <div className="spec-row">
                   <span className="spec-key">
-                    {t('configurator.specs.stackKey')}
+                    {t(`configurator.trackSpecs.${track}.stackKey`)}
                   </span>
                   <span className="spec-val">
-                    {t('configurator.specs.stackVal')}
+                    {t(`configurator.trackSpecs.${track}.stackVal`)}
                   </span>
                 </div>
                 <div className="spec-row">
                   <span className="spec-key">
-                    {t('configurator.specs.billingKey')}
+                    {t('configurator.billing.key')}
                   </span>
                   <span className="spec-val">
-                    {t('configurator.specs.billingVal')}
+                    {t('configurator.billing.val')}
                   </span>
                 </div>
               </div>
@@ -930,6 +1016,7 @@ export default function App() {
                 id="configurator-telegram-cta"
               >
                 {t('configurator.cta')}
+                {newTabNotice}
               </a>
               <p className="order-cta-note">{t('configurator.ctaNote')}</p>
             </div>
@@ -947,9 +1034,9 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               className="footer-link"
-              aria-label={t('footer.dkmlineAria')}
             >
               {t('footer.dkmline')}
+              {newTabNotice}
             </a>
             <span aria-hidden="true">{t('footer.separator')}</span>
             <a
@@ -957,9 +1044,9 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               className="footer-link"
-              aria-label={t('footer.taktTgAria')}
             >
               {t('footer.taktTg')}
+              {newTabNotice}
             </a>
             <span aria-hidden="true">{t('footer.separator')}</span>
             <a
@@ -967,9 +1054,9 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               className="footer-link"
-              aria-label={t('footer.taktWebAria')}
             >
               {t('footer.taktWeb')}
+              {newTabNotice}
             </a>
             <span aria-hidden="true">{t('footer.separator')}</span>
             <a
@@ -979,6 +1066,17 @@ export default function App() {
               className="footer-link"
             >
               {t('footer.github')}
+              {newTabNotice}
+            </a>
+            <span aria-hidden="true">{t('footer.separator')}</span>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              {t('footer.linkedin')}
+              {newTabNotice}
             </a>
             <span aria-hidden="true">{t('footer.separator')}</span>
             <a
@@ -988,6 +1086,7 @@ export default function App() {
               className="footer-link"
             >
               {t('footer.telegram')}
+              {newTabNotice}
             </a>
           </p>
         </div>

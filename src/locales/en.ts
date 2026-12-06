@@ -4,44 +4,48 @@ export const en = {
     description:
       'I build fast B2B websites, product catalogs, and Telegram Mini Apps. Direct collaboration with an engineer, clear timelines, and full code & server ownership.',
   },
+  common: {
+    opensInNewTab: 'opens in a new tab',
+    skipToContent: 'Skip to content',
+  },
   header: {
     brand: 'Alexander Bullo',
     brandAria: 'Alexander Bullo — Back to top',
     navAria: 'Primary navigation',
     navCases: 'Case Studies',
-    navFormats: 'Formats',
+    navFormats: 'Timelines',
     langSwitch: 'RU',
-    langAria: 'Переключить язык на русский',
+    langAria: 'RU — Русская версия',
+    langTarget: 'ru',
     themeAria: 'Toggle light or dark theme',
     themeTitle: 'Switch theme',
     telegramCta: 'Telegram',
-    telegramAria: 'Message Alexander Bullo on Telegram',
+    telegramPrefill: 'Hi Alexander! About the task: ',
   },
   hero: {
     headline: 'I build business websites and Telegram Mini Apps.',
     primaryCta: 'Estimate Timeline',
-    secondaryCta: 'Case: dkmline.by ↗',
-    secondaryCtaAria: 'Open live case study dkmline.by in a new tab',
     tabsAria: 'Select solution area',
     tabs: {
       catalog: {
         label: 'Business Catalog',
         subheadline:
           'Fast website with an intuitive admin panel: your team updates products and prices without a developer, and inquiries arrive straight in Telegram. Launched in 7–10 days on your server.',
+        secondaryCtaLabel: 'Live case: dkmline.by ↗',
       },
       miniapp: {
         label: 'Telegram Service',
         subheadline:
-          'Telegram Mini Apps for booking, service catalogs, client portals, and native Telegram Stars payments. Nothing for customers to download — everything works seamlessly inside Telegram.',
-        proofTgLabel: 'Explore Live Takt Demo ↗',
-        proofTgAria: 'Open live Takt demo in Telegram Mini App in a new tab',
-        proofWebLabel: 'Web Version ↗',
-        proofWebAria: 'Open Takt web demo in browser in a new tab',
+          'Telegram Mini Apps for booking, service catalogs, client portals, and native Telegram Stars payments. Nothing for customers to download — it all runs inside Telegram.',
+        secondaryCtaLabel: 'Open Takt demo in Telegram ↗',
+        proofWebLabel: 'Web version ↗',
       },
       outsource: {
         label: 'For Web Studios',
         subheadline:
-          'Plugging into client projects on React, Next.js, and TypeScript: working directly from Figma and specs, following repository architecture (FSD), and delivering on time without hand-holding.',
+          'Extra frontend capacity on React, Next.js and TypeScript: I work from your Figma and specs, follow your repo architecture (FSD), and ship clean PRs with no micromanagement.',
+        secondaryCtaLabel: 'Code on GitHub ↗',
+        proofLinkedinLabel: 'LinkedIn ↗',
       },
     },
   },
@@ -56,7 +60,7 @@ export const en = {
           'Your team updates products and prices in a clean admin panel — no developer needed',
       },
       {
-        title: 'Zero lost sales inquiries',
+        title: 'Inquiries don’t get lost in email',
         subtitle:
           'Website quote requests arrive instantly in your sales team Telegram bot',
       },
@@ -66,45 +70,49 @@ export const en = {
           'Customers pay for access or services in two taps via Telegram Stars',
       },
       {
-        title: 'Reliable frontend for web studios',
+        title: 'Frontend capacity for web studios',
         subtitle:
-          'Clean React, Next.js & TypeScript code following FSD — predictable delivery, zero hand-holding',
+          'React, Next.js and TypeScript in your repo and conventions (FSD) — clean PRs, no micromanagement',
       },
     ],
   },
   delivery: {
-    ariaLabel: 'Collaboration formats and timelines',
-    pillsAria: 'Select collaboration format',
+    ariaLabel: 'Storefront and admin panel comparison for dkmline.by',
+    pillsAria: 'Switch between customer storefront and manager admin panel',
     sliderAria:
-      'Compare formats: integration and updates vs turnkey launch',
-    title: 'Join your existing product or launch from scratch.',
+      'Compare dkmline.by interface: customer storefront vs manager admin panel',
+    title: 'Manage your catalog yourself — no developer needed.',
     subtitle:
-      'I work directly with you — no account managers or middlemen. Scope is agreed upfront, and all source code and infrastructure stay fully yours.',
-    pills: ['Updates & Integrations', 'Turnkey Launch'],
+      'Live example from dkmline.by: drag the slider to compare the customer storefront with the admin panel behind it.',
+    pills: ['Customer storefront', 'Manager admin panel'],
+    imageAlts: [
+      'dkmline.by B2B industrial container catalog storefront with category filters and product cards',
+      'Payload CMS manager admin panel for dkmline.by with product table and CSV import/export actions',
+    ],
     modeDescriptions: [
-      'Targeted work on your existing site or product: Telegram Stars payments, lead capture workflows, and new modules.',
-      'End-to-end delivery: structure, development, admin panel, and deployment to your own server.',
+      'Fast catalog with filters and stock status. Quote requests go straight to your team in Telegram.',
+      'Payload CMS panel: edit products, photos, categories, and FAQs, or import/export via CSV — with built-in documentation.',
     ],
     metrics: [
       {
-        value: '2–3 days',
-        label: 'Payments & module integration',
+        value: 'No bottleneck',
+        label: 'Your team updates products and stock in minutes',
       },
       {
-        value: '7–10 days',
-        label: 'Catalog or service launch',
+        value: 'Full ownership',
+        label: 'Runs on your server with Payload CMS and Docker',
       },
     ],
   },
   work: {
     ariaLabel: 'Selected work and formats',
+    sectionTitle: 'Selected work',
     items: {
       dkm: {
         index: '01',
         title: 'B2B Catalog for dkmline.by',
-        text: 'Production industrial container catalog built for speed on any device. Managers update products independently, quote requests go straight to Telegram, and the platform runs on the client’s own server (Next.js, Payload CMS, Docker).',
+        text: 'Live catalog of industrial containers — open it on your phone and check the speed yourself. Managers add and edit products without a developer, quote requests go straight to Telegram, and it runs on the client’s own server (Next.js, Payload CMS, Docker).',
         linkLabel: 'Visit dkmline.by ↗',
-        linkAria: 'Open live site dkmline.by in a new tab',
       },
       stars: {
         index: '02',
@@ -113,14 +121,13 @@ export const en = {
         caption:
           'Interactive sandbox: client storefront and owner cabinet are open without registration.',
         tgLabel: 'Open in Telegram ↗',
-        tgAria: 'Open Takt demo in Telegram Mini App in a new tab',
         webLabel: 'Web Demo in Browser ↗',
-        webAria: 'Open Takt web demo in browser in a new tab',
       },
       outsource: {
         index: '03',
         title: 'Frontend Capacity for Web Studios',
-        text: 'Plugging into client and product teams with React, Next.js, TypeScript, and FSD on fixed-scope tasks or dedicated sprints. Direct communication with founders or tech leads, adhering strictly to repo standards and deadlines.',
+        text: 'React, Next.js, TypeScript and FSD work for agencies and product teams, as fixed-scope tasks or sprints from one week. I work inside your repo and conventions, deliver clean PRs, and talk directly to the founder or tech lead. Code samples on GitHub.',
+        linkLabel: 'Code on GitHub ↗',
       },
     },
   },
@@ -159,30 +166,45 @@ export const en = {
         turnkey: 'Sprint from 1 week',
       },
     },
-    specs: {
-      resultKey: 'Handover',
-      resultVal: 'Full source code ownership & deployment to your server',
-      stackKey: 'Tech Stack',
-      stackVal: 'React, Next.js, TypeScript, Payload CMS, Docker',
-      billingKey: 'Terms',
-      billingVal: 'Contract & bank invoice; flexible payment options on request',
+    trackSpecs: {
+      b2b: {
+        resultKey: 'Ownership',
+        resultVal: 'Code, admin panel and server are yours — no lock-in to me',
+        stackKey: 'Stack',
+        stackVal:
+          'Next.js, Payload CMS, Docker — open, widely used tools any developer can take over',
+      },
+      miniapp: {
+        resultKey: 'Ownership',
+        resultVal: 'Bot, Mini App code and hosting are yours',
+        stackKey: 'Stack',
+        stackVal: 'Telegram Mini Apps · Telegram Stars',
+      },
+      outsource: {
+        resultKey: 'Delivery',
+        resultVal: 'Clean PRs into your repository, following your conventions',
+        stackKey: 'Stack',
+        stackVal: 'React, Next.js, TypeScript, FSD',
+      },
+    },
+    billing: {
+      key: 'Terms',
+      val: 'Fixed scope; contract, invoice, or other payment methods by agreement',
     },
     cta: 'Discuss Project on Telegram',
     ctaNote:
-      'No formal spec needed — we will walk through your goals, outline the best approach, and confirm budget and dates. I reply within the day.',
+      'No spec needed. Send 2–3 lines about the task. I reply within the day with questions and a proposed approach. Scope, budget and dates are fixed before any work starts.',
     telegramPrefill:
-      'Hello Alexander! I am interested in "{{track}}" ({{scope}}, timeline: {{timeline}}). When would be a good time to discuss the project?',
+      'Hi Alexander! I’m interested in: {{track}} — {{scope}} (estimate: {{timeline}}).\nAbout the task: ',
   },
   footer: {
     brandCopy: '© 2026 Alexander Bullo',
     separator: ' · ',
-    github: 'GitHub',
-    telegram: 'Telegram',
     dkmline: 'dkmline.by',
-    dkmlineAria: 'Open case study dkmline.by in a new tab',
     taktTg: 'Takt Mini App',
-    taktTgAria: 'Open Takt Mini App in Telegram in a new tab',
     taktWeb: 'Takt Web Demo',
-    taktWebAria: 'Open Takt web demo in browser in a new tab',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+    telegram: 'Telegram',
   },
 } as const;

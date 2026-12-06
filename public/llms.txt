@@ -1,26 +1,36 @@
 # Alexander Bullo (Александр Булло) — Business Websites & Telegram Mini Apps
 
-> Software engineer building fast business websites, B2B product catalogs, and Telegram Mini Apps with native Telegram Stars payment integration, plus reliable React/Next.js frontend capacity for web studios. Direct collaboration with zero middlemen, transparent timelines, and full code & server ownership.
+> Software engineer building fast business websites, B2B product catalogs, and Telegram Mini Apps with native Telegram Stars payment integration, plus React/Next.js/TypeScript/FSD frontend capacity for web studios. Direct collaboration with zero middlemen, fixed scope upfront, and full code & server ownership.
 
 ## Core Focus & Capabilities
 - **Websites & B2B Catalogs:** Fast commercial websites and manageable B2B catalogs on Next.js and Payload CMS with instant lead routing to Telegram sales bots and full deployment on the client's server via Docker.
-- **Telegram Mini Apps & Stars:** Services and client portals directly inside Telegram, with native Telegram Stars payment integration delivered in 2–3 days.
-- **Web Studio Support:** Plugging directly into product and agency teams with React, Next.js, TypeScript, and Feature-Sliced Design (FSD) on fixed-scope tasks or dedicated sprints.
+- **Telegram Mini Apps & Stars:** Booking, service catalogs, and client portals inside Telegram (zero app install), with native Telegram Stars payment integration delivered in 2–3 days.
+- **Web Studio Support:** Plugging directly into product and agency teams with React, Next.js, TypeScript, and Feature-Sliced Design (FSD) on fixed-scope tasks or dedicated sprints from 1 week.
+
+## Collaboration Formats
+- **Updates & Integrations (`2–5 days`):** Targeted additions to an existing site or product — Telegram Stars payments (`2–3 days`), lead routing, and new sections.
+- **Turnkey Launch (`5–10 days`):** Full launch — Telegram Mini Apps in `5–8 days`, business websites & B2B catalogs in `7–10 days`.
 
 ## Selected Case Studies
 - [dkmline.by — B2B Industrial Container Catalog](https://dkmline.by): Live commercial B2B catalog where managers update inventory independently and quote requests arrive directly in Telegram, running on the client's server (Next.js, Payload CMS, Docker).
 - [Takt — Telegram Mini App Demo](https://t.me/takt_slots_bot/app) ([Web Demo](https://taktdemo.netlify.app)): Interactive sandbox for direct booking, rentals, and local events inside Telegram with client storefront, double-booking protection, and owner cabinet.
+- [GitHub — Boolick](https://github.com/Boolick): Code samples and repositories for React, Next.js, TypeScript, and FSD engineering work.
 
 ## Estimated Timelines & Terms
 - **Website / B2B Catalog (`Сайт / B2B-каталог`):** 3–5 days (Updates / Integration) · 7–10 days (Turnkey Launch).
 - **Telegram Mini App / Stars (`Telegram Mini App / Stars`):** 2–3 days (Updates / Integration) · 5–8 days (Turnkey Launch).
 - **Web Studio Support (`Помощь веб-студии`):** Start in 1–2 days (Targeted Tasks) · Sprint from 1 week (Dedicated Sprint).
-- **Handover:** Full source code ownership and deployment to your own server.
-- **Tech Stack:** React, Next.js, TypeScript, Payload CMS, Docker, FSD, Git.
-- **Terms:** Contract and bank invoice; flexible payment options on request. Budget is confirmed in Telegram after a brief project discussion (no formal spec required upfront).
+- **Ownership & Delivery:**
+  - Websites & B2B Catalogs: Code, admin panel, and server stay yours (Next.js, Payload CMS, Docker).
+  - Telegram Mini Apps: Bot, Mini App code, and hosting stay yours (Telegram Mini Apps, Telegram Stars).
+  - Web Studio Support: Clean PRs into your repository following your conventions (React, Next.js, TypeScript, FSD).
+- **Terms:** Fixed scope; contract, invoice, or other payment methods by agreement. Send 2–3 lines about the task on Telegram (no formal spec required upfront); replies within the day.
 
 ## Contact & Links
+- **English Landing Page:** https://boolick.github.io/en/
+- **Russian Landing Page:** https://boolick.github.io/
 - **Telegram:** https://t.me/AlexanderBullo (@AlexanderBullo)
+- **LinkedIn:** https://www.linkedin.com/in/alexanderbullo/
 - **GitHub:** https://github.com/Boolick
 - **Live Case Study (B2B):** https://dkmline.by
 - **Live Demo (Takt Mini App):** https://t.me/takt_slots_bot/app

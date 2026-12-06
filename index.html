@@ -26,15 +26,20 @@
         display: none;
       }
     </style>
-    <script id="theme-boot">(function(){var d=document.documentElement;d.classList.add('js-boot');try{var t=localStorage.getItem('alexander_bullo_theme');if(t==='dark'||t==='light'){d.setAttribute('data-theme',t);d.style.colorScheme=t;}var l=localStorage.getItem('alexander_bullo_locale');if(l==='ru'||l==='en'){d.lang=l;}}catch(e){}})();</script>
+    <script id="theme-boot">(function(){var d=document.documentElement;d.classList.add('js-boot');try{var t=localStorage.getItem('alexander_bullo_theme');if(t==='dark'||t==='light'){d.setAttribute('data-theme',t);d.style.colorScheme=t;}var m=location.search.match(/[?&]lang=(ru|en)\b/);var l=m?m[1]:(/^\/en(\/|$)/.test(location.pathname)?'en':localStorage.getItem('alexander_bullo_locale'));if(l!=='ru'&&l!=='en'){var b=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language]).some(function(x){return x&&/^(ru|be|uk|kk)(-|$)/i.test(x);});l=b?'ru':'en';}d.lang=l;}catch(e){}})();</script>
     <title>Александр Булло — Сайты для бизнеса и Telegram Mini Apps</title>
     <meta
       name="description"
       content="Разрабатываю быстрые сайты, B2B-каталоги и сервисы внутри Telegram. Прямая работа с инженером, понятные сроки, передача кода и сервера вам."
     />
     <link rel="canonical" href="https://boolick.github.io/" />
+    <link rel="alternate" hreflang="ru" href="https://boolick.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://boolick.github.io/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://boolick.github.io/en/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://boolick.github.io/" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:site_name" content="Александр Булло" />
     <meta
       property="og:title"
@@ -70,14 +75,56 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Александр Булло — Сайты для бизнеса и Telegram Mini Apps",
-        "url": "https://boolick.github.io/",
-        "description": "Разрабатываю быстрые сайты, B2B-каталоги и сервисы внутри Telegram. Прямая работа с инженером, понятные сроки, передача кода и сервера вам.",
-        "image": "https://boolick.github.io/og-image.png",
-        "sameAs": [
-          "https://github.com/Boolick",
-          "https://t.me/AlexanderBullo"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://boolick.github.io/#person",
+            "name": "Alexander Bullo",
+            "alternateName": "Александр Булло",
+            "jobTitle": "Software Engineer",
+            "url": "https://boolick.github.io/",
+            "image": "https://boolick.github.io/og-image.png",
+            "sameAs": [
+              "https://github.com/Boolick",
+              "https://www.linkedin.com/in/alexanderbullo/",
+              "https://t.me/AlexanderBullo"
+            ],
+            "knowsAbout": [
+              "Next.js",
+              "React",
+              "TypeScript",
+              "Payload CMS",
+              "Docker",
+              "Telegram Mini Apps",
+              "Telegram Stars"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://boolick.github.io/#website",
+            "url": "https://boolick.github.io/",
+            "name": "Александр Булло — Сайты для бизнеса и Telegram Mini Apps",
+            "inLanguage": ["ru", "en"],
+            "publisher": { "@id": "https://boolick.github.io/#person" }
+          },
+          {
+            "@type": "Service",
+            "name": "Сайты для бизнеса и B2B-каталоги",
+            "description": "Быстрый сайт с удобной панелью управления: менеджеры сами обновляют товары и цены без программиста, заявки приходят в Telegram, запуск на сервере заказчика за 7–10 дней.",
+            "provider": { "@id": "https://boolick.github.io/#person" }
+          },
+          {
+            "@type": "Service",
+            "name": "Telegram Mini Apps и оплата Telegram Stars",
+            "description": "Сервисы записи, бронирования, мини-витрины и личные кабинеты внутри Telegram без установки приложения, подключение Telegram Stars за 2–3 дня.",
+            "provider": { "@id": "https://boolick.github.io/#person" }
+          },
+          {
+            "@type": "Service",
+            "name": "Фронтенд-разработка для веб-студий и продуктовых команд",
+            "description": "Задачи на React, Next.js, TypeScript и FSD в формате фиксированного объёма или спринтов от недели.",
+            "provider": { "@id": "https://boolick.github.io/#person" }
+          }
         ]
       }
     </script>
@@ -89,20 +136,18 @@
     <div id="root">
       <main class="container seo-fallback">
         <section>
-          <h1>
-            Александр Булло — Разрабатываю сайты для бизнеса и сервисы в Telegram / Alexander Bullo — Business Websites &amp; Telegram Mini Apps.
-          </h1>
+          <h1>Александр Булло — Разрабатываю сайты для бизнеса и сервисы в Telegram.</h1>
           <ul>
             <li>
-              <strong>Каталог для бизнеса / Business Catalog:</strong> Быстрый сайт с удобной панелью управления: менеджеры сами обновляют товары и цены без программиста, а заявки сразу приходят в Telegram. Запуск за 7–10 дней на вашем сервере. / Fast website with an intuitive admin panel: your team updates products and prices without a developer, and inquiries arrive straight in Telegram. Launched in 7–10 days on your server.
+              <strong>Каталог для бизнеса:</strong> Быстрый сайт с удобной панелью управления: менеджеры сами обновляют товары и цены без программиста, а заявки сразу приходят в Telegram. Запуск за 7–10 дней на вашем сервере.
             </li>
             <li>
-              <strong>Сервис в Telegram / Telegram Service:</strong> Telegram Mini Apps для записи на услуги, бронирования, мини-витрин и приёма оплат через Telegram Stars. Клиентам не нужно ничего скачивать — всё работает прямо внутри мессенджера. / Telegram Mini Apps for booking, service catalogs, client portals, and native Telegram Stars payments. Nothing for customers to download — everything works seamlessly inside Telegram.
-              <a href="https://t.me/takt_slots_bot/app" target="_blank" rel="noopener noreferrer">Посмотреть живое демо Takt ↗</a> ·
+              <strong>Сервис в Telegram:</strong> Telegram Mini Apps для записи на услуги, бронирования, мини-витрин и приёма оплат через Telegram Stars. Клиентам не нужно ничего скачивать — всё работает прямо внутри мессенджера.
+              <a href="https://t.me/takt_slots_bot/app" target="_blank" rel="noopener noreferrer">Открыть демо Takt в Telegram ↗</a> ·
               <a href="https://taktdemo.netlify.app" target="_blank" rel="noopener noreferrer">Веб-версия ↗</a>
             </li>
             <li>
-              <strong>Для веб-студий / For Web Studios:</strong> Подключаюсь к клиентским проектам на React, Next.js и TypeScript: работаю по макетам и ТЗ, соблюдаю архитектуру репозитория (FSD) и сдаю задачи в срок без микроменеджмента. / Plugging into client projects on React, Next.js, and TypeScript: working directly from Figma and specs, following repository architecture (FSD), and delivering on time without hand-holding.
+              <strong>Для веб-студий:</strong> Усиливаю студии и команды на React, Next.js и TypeScript: работаю по вашим макетам и ТЗ, соблюдаю архитектуру репозитория (FSD) и сдаю чистые PR — без микроменеджмента.
             </li>
           </ul>
           <p>
@@ -110,65 +155,68 @@
             <a href="https://dkmline.by" target="_blank" rel="noopener noreferrer">Кейс dkmline.by ↗</a> ·
             <a href="https://t.me/takt_slots_bot/app" target="_blank" rel="noopener noreferrer">Takt Mini App ↗</a> ·
             <a href="https://taktdemo.netlify.app" target="_blank" rel="noopener noreferrer">Веб-демо Takt ↗</a> ·
-            <a href="https://github.com/Boolick" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/Boolick" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+            <a href="https://www.linkedin.com/in/alexanderbullo/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+            <a href="/en/">English version</a>
           </p>
         </section>
 
         <section>
-          <h2>Подключусь к текущему проекту или запущу с нуля / Join your existing product or launch from scratch</h2>
+          <h2>Управляйте каталогом сами — без программиста.</h2>
           <p>
-            Работаю напрямую, без менеджеров и лишних звеньев. Фиксирую объём до старта, а готовый код и сервер полностью остаются у вас. / I work directly with you — no account managers or middlemen. Scope is agreed upfront, and all source code and infrastructure stay fully yours.
+            Реальный пример проекта dkmline.by: сравните витрину для покупателей и панель управления внутри.
           </p>
           <dl>
-            <dt>Доработка и интеграции (Updates &amp; Integrations)</dt>
-            <dd>2–3 дня (2–3 days) — Подключение оплаты и модулей (Payments &amp; module integration)</dd>
-            <dt>Запуск под ключ (Turnkey Launch)</dt>
-            <dd>7–10 дней (7–10 days) — Запуск каталога или сервиса (Catalog or service launch)</dd>
+            <dt>Без зависимости</dt>
+            <dd>Менеджеры обновляют ассортимент и наличие сами</dd>
+            <dt>Ваш сервер и код</dt>
+            <dd>Работает на Payload CMS и Docker без привязки ко мне</dd>
           </dl>
         </section>
 
         <section>
-          <h2>Кейсы и направления работы / Selected Work &amp; Formats</h2>
+          <h2>Кейсы и направления работы</h2>
           <dl>
-            <dt>01 — B2B-каталог для dkmline.by (B2B Catalog for dkmline.by)</dt>
+            <dt>01 — B2B-каталог для dkmline.by</dt>
             <dd>
-              Рабочий коммерческий каталог промышленной тары. Сайт быстро открывается на любых устройствах, менеджеры самостоятельно обновляют ассортимент, а заявки уходят сразу в Telegram. Работает на сервере заказчика (Next.js, Payload CMS, Docker). / Production industrial container catalog built for speed on any device. Managers update products independently, quote requests go straight to Telegram, and the platform runs on the client’s own server (Next.js, Payload CMS, Docker).
+              Рабочий каталог промышленной тары — откройте с телефона и проверьте скорость сами. Менеджеры сами добавляют и меняют товары, заявки приходят сразу в Telegram, всё работает на сервере заказчика (Next.js, Payload CMS, Docker).
               <a href="https://dkmline.by" target="_blank" rel="noopener noreferrer">Открыть dkmline.by ↗</a>
             </dd>
-            <dt>02 — Telegram Mini App — демо Takt и оплата Stars (Telegram Mini App — Takt Demo &amp; Stars Payments)</dt>
+            <dt>02 — Telegram Mini App — демо Takt и оплата Stars</dt>
             <dd>
-              Живое демо системы прямой записи, аренды и локальных ивентов прямо внутри Telegram (без установки приложения): клиентская витрина, защита от двойных броней и встроенный кабинет владельца. Также подключаю нативную оплату через Telegram Stars за 2–3 дня. / Live demo of a direct booking, rental, and local events system inside Telegram (zero app install): client storefront, double-booking protection, and an integrated owner cabinet. Native Telegram Stars payment integration delivered in 2–3 days.
+              Живое демо системы прямой записи, аренды и локальных ивентов прямо внутри Telegram (без установки приложения): клиентская витрина, защита от двойных броней и встроенный кабинет владельца. Также подключаю нативную оплату через Telegram Stars за 2–3 дня.
               <a href="https://t.me/takt_slots_bot/app" target="_blank" rel="noopener noreferrer">Открыть в Telegram ↗</a> ·
               <a href="https://taktdemo.netlify.app" target="_blank" rel="noopener noreferrer">Веб-демо в браузере ↗</a>
             </dd>
-            <dt>03 — Усиление команд и веб-студий (Frontend Capacity for Web Studios)</dt>
+            <dt>03 — Усиление команд и веб-студий</dt>
             <dd>
-              Подключаюсь к клиентским и продуктовым задачам на React, Next.js, TypeScript и FSD — на фиксированный объём или в формате спринтов. Напрямую взаимодействую с основателем или техлидом, соблюдаю стандарты репозитория и сроки. / Plugging into client and product teams with React, Next.js, TypeScript, and FSD on fixed-scope tasks or dedicated sprints. Direct communication with founders or tech leads, adhering strictly to repo standards and deadlines.
+              Задачи на React, Next.js, TypeScript и FSD для студий и продуктовых команд — фиксированный объём или спринты от недели. Работаю в вашем репозитории по вашим правилам, сдаю чистые PR, общаюсь напрямую с основателем или техлидом. Примеры кода — на GitHub.
+              <a href="https://github.com/Boolick" target="_blank" rel="noopener noreferrer">Код на GitHub ↗</a>
             </dd>
           </dl>
         </section>
 
         <section>
-          <h2>Ориентир по срокам / Timeline Estimate</h2>
+          <h2>Ориентир по срокам</h2>
           <dl>
-            <dt>Сайт / B2B-каталог (Website / B2B Catalog)</dt>
-            <dd>3–5 дней (Доработка / Интеграция · Updates / Integration) — 7–10 дней (Запуск под ключ · Turnkey Launch)</dd>
+            <dt>Сайт / B2B-каталог</dt>
+            <dd>3–5 дней (Доработка / Интеграция) — 7–10 дней (Запуск под ключ)</dd>
             <dt>Telegram Mini App / Stars</dt>
-            <dd>2–3 дня (Доработка / Интеграция · Updates / Integration) — 5–8 дней (Запуск под ключ · Turnkey Launch)</dd>
-            <dt>Помощь веб-студии (Web Studio Support)</dt>
-            <dd>Старт за 1–2 дня (Точечные задачи · Targeted Tasks) — Спринт от 1 недели (Выделенный спринт · Dedicated Sprint)</dd>
-            <dt>Передача / Handover</dt>
-            <dd>Полный доступ к коду и запуск на вашем сервере / Full source code ownership &amp; deployment to your server</dd>
-            <dt>Технологии / Tech Stack</dt>
-            <dd>React, Next.js, TypeScript, Payload CMS, Docker</dd>
-            <dt>Условия / Terms</dt>
-            <dd>Договор и безналичный расчёт; иные способы — по согласованию / Contract &amp; bank invoice; flexible payment options on request</dd>
+            <dd>2–3 дня (Доработка / Интеграция) — 5–8 дней (Запуск под ключ)</dd>
+            <dt>Помощь веб-студии</dt>
+            <dd>Старт за 1–2 дня (Точечные задачи) — Спринт от 1 недели (Выделенный спринт)</dd>
+            <dt>Владение и результат</dt>
+            <dd>Код, админка и сервер — ваши, без привязки ко мне</dd>
+            <dt>Технологии</dt>
+            <dd>Next.js, Payload CMS, Docker · Telegram Mini Apps, Telegram Stars · React, TypeScript, FSD</dd>
+            <dt>Условия</dt>
+            <dd>Договор и безналичный расчёт; иные способы — по согласованию</dd>
           </dl>
           <p>
-            Можно без готового ТЗ — разберём задачу, предложу решение и назову точный бюджет и сроки. Отвечу в течение дня. / No formal spec needed — we will walk through your goals, outline the best approach, and confirm budget and dates. I reply within the day.
+            ТЗ не обязательно. Напишите 2–3 строки о задаче — в течение дня отвечу с вопросами и вариантом решения. Объём, бюджет и сроки фиксируем до старта работ.
           </p>
           <p>
-            <a href="https://t.me/AlexanderBullo" target="_blank" rel="noopener noreferrer">Обсудить задачу в Telegram / Discuss Project on Telegram — https://t.me/AlexanderBullo</a>
+            <a href="https://t.me/AlexanderBullo" target="_blank" rel="noopener noreferrer">Обсудить задачу в Telegram — https://t.me/AlexanderBullo</a>
           </p>
         </section>
       </main>

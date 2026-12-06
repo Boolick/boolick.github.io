@@ -14,11 +14,3 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>
 );
-
-const rootEl = document.documentElement;
-rootEl.classList.remove('js-boot');
-requestAnimationFrame(() => {
-  requestAnimationFrame(() => {
-    rootEl.classList.add('theme-ready');
-  });
-});

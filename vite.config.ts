@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -48,6 +49,10 @@ function productionCspPlugin(): Plugin {
       ];
 
       if (ctx.bundle) {
+        const isNested = (ctx.filename ?? '')
+          .replace(/\\/g, '/')
+          .endsWith('/en/index.html');
+        const assetPrefix = isNested ? '../' : './';
         const matchedFonts = Object.keys(ctx.bundle).filter((fileName) =>
           PRELOADED_FONT_PATTERNS.some((pattern) => pattern.test(fileName))
         );
@@ -58,7 +63,7 @@ function productionCspPlugin(): Plugin {
               rel: 'preload',
               as: 'font',
               type: 'font/woff2',
-              href: `./${fileName}`,
+              href: `${assetPrefix}${fileName}`,
               crossorigin: '',
             },
             injectTo: 'head',
@@ -81,6 +86,12 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        en: resolve(__dirname, 'en/index.html'),
+      },
+    },
     assetsInlineLimit: (filePath) => {
       if (/\.(woff2?|ttf|otf|eot)$/i.test(filePath)) {
         return false;
