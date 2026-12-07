@@ -87,11 +87,11 @@ export const en = {
     pills: ['Customer storefront', 'Manager admin panel'],
     imageAlts: [
       'dkmline.by B2B industrial container catalog storefront with category filters and product cards',
-      'Payload CMS manager admin panel for dkmline.by with product table and CSV import/export actions',
+      'Manager admin panel for dkmline.by with product table and CSV import/export actions',
     ],
     modeDescriptions: [
       'Fast catalog with filters and stock status. Quote requests go straight to your team in Telegram.',
-      'Payload CMS panel: edit products, photos, categories, and FAQs, or import/export via CSV — with built-in documentation.',
+      'Simple admin panel: your team updates products, photos, stock, and bulk CSV/Excel lists on their own — with built-in instructions.',
     ],
     metrics: [
       {
@@ -100,7 +100,7 @@ export const en = {
       },
       {
         value: 'Full ownership',
-        label: 'Runs on your server with Payload CMS and Docker',
+        label: 'Website, data, and hosting belong to you — no platform fees or vendor lock-in',
       },
     ],
   },
@@ -111,7 +111,7 @@ export const en = {
       dkm: {
         index: '01',
         title: 'B2B Catalog for dkmline.by',
-        text: 'Live catalog of industrial containers — open it on your phone and check the speed yourself. Managers add and edit products without a developer, quote requests go straight to Telegram, and it runs on the client’s own server (Next.js, Payload CMS, Docker).',
+        text: 'Live catalog of industrial containers — open it on your phone and check the speed yourself. Managers add and edit products without a developer, quote requests go straight to Telegram, and it runs on the client’s own server.',
         linkLabel: 'Visit dkmline.by ↗',
       },
       stars: {
@@ -122,6 +122,25 @@ export const en = {
           'Interactive sandbox: client storefront and owner cabinet are open without registration.',
         tgLabel: 'Open in Telegram ↗',
         webLabel: 'Web Demo in Browser ↗',
+        demos: {
+          switcherAria: 'Switch demo recording',
+          playAria: 'Play demo video',
+          pauseAria: 'Pause demo video',
+          tabs: {
+            booking: {
+              label: 'Booking',
+              ariaLabel: 'Video demo of Takt Telegram Mini App: specialist booking flow',
+            },
+            rental: {
+              label: 'Rental',
+              ariaLabel: 'Video demo of Takt Telegram Mini App: rental booking flow',
+            },
+            stars: {
+              label: 'Stars',
+              ariaLabel: 'Video demo of native Telegram Stars checkout inside a Mini App',
+            },
+          },
+        },
       },
       outsource: {
         index: '03',
@@ -169,10 +188,11 @@ export const en = {
     trackSpecs: {
       b2b: {
         resultKey: 'Ownership',
-        resultVal: 'Code, admin panel and server are yours — no lock-in to me',
-        stackKey: 'Stack',
+        resultVal:
+          'Website, admin panel, and hosting are 100% yours — full handover on launch',
+        stackKey: 'Foundation',
         stackVal:
-          'Next.js, Payload CMS, Docker — open, widely used tools any developer can take over',
+          'Standard modern web stack — no proprietary lock-in, easy for any developer to maintain later',
       },
       miniapp: {
         resultKey: 'Ownership',

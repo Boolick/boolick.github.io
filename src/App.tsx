@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import gsap from 'gsap';
-import Lenis from 'lenis';
 import { setAppLanguage, type SupportedLocale } from './i18n';
-import { initHeroCanvas } from './webgl/heroCanvas';
 import { HeroMockup, type HeroMode } from './components/HeroMockup';
 import { ShowcaseVisual } from './components/ShowcaseVisual';
+import { PhoneVideoFrame } from './components/PhoneVideoFrame';
 
 type TrackId = 'b2b' | 'miniapp' | 'outsource';
 type ScopeId = 'module' | 'turnkey';
@@ -70,6 +68,30 @@ const HERO_SECONDARY_HREF: Record<HeroMode, string> = {
   outsource: GITHUB_URL,
 };
 
+type Case2DemoId = 'booking' | 'rental' | 'stars';
+
+const CASE2_DEMOS: {
+  id: Case2DemoId;
+  videoSrc: string;
+  posterSrc: string;
+}[] = [
+  {
+    id: 'booking',
+    videoSrc: '/demos/takt-book-master.mp4',
+    posterSrc: '/demos/takt-book-master-poster.jpg',
+  },
+  {
+    id: 'rental',
+    videoSrc: '/demos/takt-rental.mp4',
+    posterSrc: '/demos/takt-rental-poster.jpg',
+  },
+  {
+    id: 'stars',
+    videoSrc: '/demos/tgstarts-game.mp4',
+    posterSrc: '/demos/tgstarts-game-poster.jpg',
+  },
+];
+
 function handleTabListKeyDown(
   e: KeyboardEvent<HTMLDivElement>,
   currentIdx: number,
@@ -105,6 +127,7 @@ export default function App() {
   const [isDraggingSlider, setIsDraggingSlider] = useState<boolean>(false);
   const [track, setTrack] = useState<TrackId>('b2b');
   const [scope, setScope] = useState<ScopeId>('module');
+  const [case2DemoIdx, setCase2DemoIdx] = useState<number>(0);
   const touchStartXRef = useRef<number | null>(null);
   const deliverySliderRef = useRef<HTMLDivElement | null>(null);
 
@@ -145,22 +168,48 @@ export default function App() {
     const prefersReduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
+    const hasFinePointer = window.matchMedia(
+      '(hover: hover) and (pointer: fine)'
+    ).matches;
 
-    const cleanupHeroGl = initHeroCanvas(heroCanvasRef.current);
+    let cancelled = false;
+    let cleanupHeroGl: (() => void) | null = null;
+    let lenis: { raf: (time: number) => void; destroy: () => void } | null = null;
+    let lenisRafId = 0;
+    let idleHandle: number | null = null;
+    let timeoutHandle: number | null = null;
 
-    let lenis: InstanceType<typeof Lenis> | null = null;
-    let lenisTicker: ((time: number) => void) | null = null;
-    if (!prefersReduced) {
-      lenis = new Lenis({
-        duration: 1.0,
-        easing: (val: number) => Math.min(1, 1.001 - Math.pow(2, -10 * val)),
-        smoothWheel: true,
+    const initEnhancements = () => {
+      if (cancelled) return;
+
+      void import('./webgl/heroCanvas').then(({ initHeroCanvas }) => {
+        if (!cancelled) {
+          cleanupHeroGl = initHeroCanvas(heroCanvasRef.current);
+        }
       });
-      lenisTicker = (time: number) => {
-        lenis?.raf(time * 1000);
-      };
-      gsap.ticker.add(lenisTicker);
-      gsap.ticker.lagSmoothing(0);
+
+      if (!prefersReduced && hasFinePointer) {
+        void import('lenis').then(({ default: Lenis }) => {
+          if (cancelled) return;
+          lenis = new Lenis({
+            duration: 1.0,
+            easing: (val: number) => Math.min(1, 1.001 - Math.pow(2, -10 * val)),
+            smoothWheel: true,
+          });
+          const rafLenis = (time: number) => {
+            if (cancelled) return;
+            lenis?.raf(time);
+            lenisRafId = requestAnimationFrame(rafLenis);
+          };
+          lenisRafId = requestAnimationFrame(rafLenis);
+        });
+      }
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      idleHandle = window.requestIdleCallback(initEnhancements, { timeout: 600 });
+    } else {
+      timeoutHandle = window.setTimeout(initEnhancements, 250);
     }
 
     let targetRotX = 0;
@@ -169,7 +218,53 @@ export default function App() {
     let curRotY = 0;
     let velX = 0;
     let velY = 0;
-    let tiltTicker: (() => void) | null = null;
+    let tiltRafId = 0;
+
+    const stepTilt = () => {
+      tiltRafId = 0;
+      const ax = (targetRotX - curRotX) * 0.08;
+      const ay = (targetRotY - curRotY) * 0.08;
+      velX = (velX + ax) * 0.82;
+      velY = (velY + ay) * 0.82;
+      curRotX += velX;
+      curRotY += velY;
+
+      const settled =
+        Math.abs(targetRotX - curRotX) < 0.01 &&
+        Math.abs(targetRotY - curRotY) < 0.01 &&
+        Math.abs(velX) < 0.01 &&
+        Math.abs(velY) < 0.01;
+
+      if (settled) {
+        curRotX = targetRotX;
+        curRotY = targetRotY;
+        velX = 0;
+        velY = 0;
+      }
+
+      if (tiltWrapRef.current) {
+        tiltWrapRef.current.style.transform =
+          settled && targetRotX === 0 && targetRotY === 0
+            ? ''
+            : `rotateX(${curRotX.toFixed(2)}deg) rotateY(${curRotY.toFixed(2)}deg)`;
+      }
+      if (shadowRef.current) {
+        shadowRef.current.style.transform =
+          settled && targetRotX === 0 && targetRotY === 0
+            ? ''
+            : `translateX(${(-curRotY * 1.4).toFixed(1)}px) scale(${1 - Math.abs(curRotX) * 0.01})`;
+      }
+
+      if (!settled && !cancelled) {
+        tiltRafId = requestAnimationFrame(stepTilt);
+      }
+    };
+
+    const scheduleTilt = () => {
+      if (tiltRafId === 0 && !cancelled) {
+        tiltRafId = requestAnimationFrame(stepTilt);
+      }
+    };
 
     const heroStage = heroStageRef.current;
     const onHeroMove = (e: PointerEvent) => {
@@ -179,38 +274,32 @@ export default function App() {
       const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
       targetRotY = nx * 8;
       targetRotX = -ny * 6;
+      scheduleTilt();
     };
     const onHeroLeave = () => {
       targetRotX = 0;
       targetRotY = 0;
+      scheduleTilt();
     };
 
     if (heroStage && tiltWrapRef.current && !prefersReduced) {
       heroStage.addEventListener('pointermove', onHeroMove);
       heroStage.addEventListener('pointerleave', onHeroLeave);
-      tiltTicker = () => {
-        const ax = (targetRotX - curRotX) * 0.08;
-        const ay = (targetRotY - curRotY) * 0.08;
-        velX = (velX + ax) * 0.82;
-        velY = (velY + ay) * 0.82;
-        curRotX += velX;
-        curRotY += velY;
-        if (tiltWrapRef.current) {
-          tiltWrapRef.current.style.transform = `rotateX(${curRotX.toFixed(2)}deg) rotateY(${curRotY.toFixed(2)}deg)`;
-        }
-        if (shadowRef.current) {
-          shadowRef.current.style.transform = `translateX(${(-curRotY * 1.4).toFixed(1)}px) scale(${1 - Math.abs(curRotX) * 0.01})`;
-        }
-      };
-      gsap.ticker.add(tiltTicker);
     }
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(raf1);
       cancelAnimationFrame(raf2);
-      cleanupHeroGl();
-      if (tiltTicker) gsap.ticker.remove(tiltTicker);
-      if (lenisTicker) gsap.ticker.remove(lenisTicker);
+      if (idleHandle !== null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle !== null) {
+        window.clearTimeout(timeoutHandle);
+      }
+      if (tiltRafId !== 0) cancelAnimationFrame(tiltRafId);
+      if (lenisRafId !== 0) cancelAnimationFrame(lenisRafId);
+      cleanupHeroGl?.();
       lenis?.destroy();
       heroStage?.removeEventListener('pointermove', onHeroMove);
       heroStage?.removeEventListener('pointerleave', onHeroLeave);
@@ -263,6 +352,7 @@ export default function App() {
     scope === 'module' ? scopeOptionOneLabel : scopeOptionTwoLabel;
 
   const activeTrackDisplayLabel = t(`configurator.tracks.${track}.label`);
+  const activeCase2Demo = CASE2_DEMOS[case2DemoIdx] ?? CASE2_DEMOS[0];
 
   const prefillText = t('configurator.telegramPrefill', {
     track: activeTrackDisplayLabel,
@@ -462,6 +552,7 @@ export default function App() {
                       role="tabpanel"
                       aria-labelledby={`hero-tab-${item.id}`}
                       aria-hidden={!isActive}
+                      inert={!isActive}
                       className={`hero-sub-item${isActive ? ' is-active' : ''}`}
                     >
                       <p>{t(`hero.tabs.${item.id}.subheadline`)}</p>
@@ -506,15 +597,28 @@ export default function App() {
                 >
                   {t('hero.primaryCta')}
                 </a>
-                <a
-                  href={HERO_SECONDARY_HREF[heroMode]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-ghost"
-                >
-                  {t(`hero.tabs.${heroMode}.secondaryCtaLabel`)}
-                  {newTabNotice}
-                </a>
+                <div className="hero-secondary-cta-stack">
+                  {HERO_MODES.map((item) => {
+                    const isActive = heroMode === item.id;
+                    return (
+                      <a
+                        key={item.id}
+                        href={HERO_SECONDARY_HREF[item.id]}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-hidden={!isActive}
+                        inert={!isActive}
+                        tabIndex={isActive ? undefined : -1}
+                        className={`btn btn-ghost hero-secondary-cta-item${
+                          isActive ? ' is-active' : ''
+                        }`}
+                      >
+                        {t(`hero.tabs.${item.id}.secondaryCtaLabel`)}
+                        {newTabNotice}
+                      </a>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
@@ -524,7 +628,7 @@ export default function App() {
                 ref={tiltWrapRef}
                 id="hero-tilt-wrap"
               >
-                <HeroMockup mode={heroMode} />
+                <HeroMockup mode={heroMode} priority />
               </div>
               <div
                 className="flask-shadow"
@@ -562,19 +666,34 @@ export default function App() {
             >
               <ShowcaseVisual slideIndex={showcaseIdx} />
 
-              <div
-                id="showcase-panel"
-                role="tabpanel"
-                aria-labelledby={`showcase-tab-${showcaseIdx}`}
-                aria-live="polite"
-                className="showcase-mock-caption"
-              >
-                <p className="showcase-mock-title">
-                  {t(`showcase.slides.${showcaseIdx}.title`)}
-                </p>
-                <p className="showcase-mock-sub">
+              <div className="showcase-mock-caption">
+                <span className="visually-hidden" aria-live="polite">
+                  {t(`showcase.slides.${showcaseIdx}.title`)} —{' '}
                   {t(`showcase.slides.${showcaseIdx}.subtitle`)}
-                </p>
+                </span>
+                {[0, 1, 2, 3].map((idx) => {
+                  const isActive = showcaseIdx === idx;
+                  return (
+                    <div
+                      key={idx}
+                      id={`showcase-panel-${idx}`}
+                      role="tabpanel"
+                      aria-labelledby={`showcase-tab-${idx}`}
+                      aria-hidden={!isActive}
+                      inert={!isActive}
+                      className={`showcase-caption-item${
+                        isActive ? ' is-active' : ''
+                      }`}
+                    >
+                      <p className="showcase-mock-title">
+                        {t(`showcase.slides.${idx}.title`)}
+                      </p>
+                      <p className="showcase-mock-sub">
+                        {t(`showcase.slides.${idx}.subtitle`)}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
 
               <div
@@ -596,7 +715,7 @@ export default function App() {
                     role="tab"
                     tabIndex={showcaseIdx === idx ? 0 : -1}
                     aria-selected={showcaseIdx === idx}
-                    aria-controls="showcase-panel"
+                    aria-controls={`showcase-panel-${idx}`}
                     aria-label={t('showcase.slideAria', { num: idx + 1 })}
                     className={`showcase-dash-btn${
                       showcaseIdx === idx ? ' is-active' : ''
@@ -656,6 +775,8 @@ export default function App() {
                 <img
                   src="/screenshots/compare__dkmline__right-admin.webp"
                   alt={t('delivery.imageAlts.1')}
+                  width={1440}
+                  height={900}
                   loading="lazy"
                   decoding="async"
                   className="delivery-screenshot"
@@ -675,6 +796,8 @@ export default function App() {
                 <img
                   src="/screenshots/compare__dkmline__left-storefront.webp"
                   alt={t('delivery.imageAlts.0')}
+                  width={1440}
+                  height={900}
                   loading="lazy"
                   decoding="async"
                   className="delivery-screenshot"
@@ -752,7 +875,7 @@ export default function App() {
                       role="tab"
                       tabIndex={isActive ? 0 : -1}
                       aria-selected={isActive}
-                      aria-controls="delivery-panel"
+                      aria-controls={`delivery-panel-${idx}`}
                       className={`pill-option delivery-pill${
                         isActive ? ' is-active' : ''
                       }`}
@@ -770,14 +893,26 @@ export default function App() {
                 })}
               </div>
 
-              <p
-                id="delivery-panel"
-                role="tabpanel"
-                aria-labelledby={`delivery-tab-${deliveryIdx}`}
-                className="delivery-status-caption"
-              >
-                {t(`delivery.modeDescriptions.${deliveryIdx}`)}
-              </p>
+              <div className="delivery-caption-stack">
+                {([0, 1] as const).map((idx) => {
+                  const isActive = deliveryIdx === idx;
+                  return (
+                    <p
+                      key={idx}
+                      id={`delivery-panel-${idx}`}
+                      role="tabpanel"
+                      aria-labelledby={`delivery-tab-${idx}`}
+                      aria-hidden={!isActive}
+                      inert={!isActive}
+                      className={`delivery-status-caption${
+                        isActive ? ' is-active' : ''
+                      }`}
+                    >
+                      {t(`delivery.modeDescriptions.${idx}`)}
+                    </p>
+                  );
+                })}
+              </div>
 
               <div className="delivery-metrics">
                 {([0, 1] as const).map((idx) => {
@@ -835,39 +970,103 @@ export default function App() {
                 </div>
               </article>
 
-              <article className="editorial-row">
+              <article className="editorial-row has-demo">
                 <span className="editorial-index">
                   {t('work.items.stars.index')}
                 </span>
                 <div className="editorial-body">
-                  <div className="editorial-head">
-                    <h3 className="editorial-title">
-                      {t('work.items.stars.title')}
-                    </h3>
-                  </div>
-                  <p className="editorial-text">{t('work.items.stars.text')}</p>
-                  <p className="editorial-caption">
-                    {t('work.items.stars.caption')}
-                  </p>
-                  <div className="editorial-actions">
-                    <a
-                      href={TAKT_TG_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary editorial-btn"
-                    >
-                      {t('work.items.stars.tgLabel')}
-                      {newTabNotice}
-                    </a>
-                    <a
-                      href={TAKT_WEB_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-ghost editorial-btn"
-                    >
-                      {t('work.items.stars.webLabel')}
-                      {newTabNotice}
-                    </a>
+                  <div className="editorial-split">
+                    <div className="editorial-split-copy">
+                      <div className="editorial-head">
+                        <h3 className="editorial-title">
+                          {t('work.items.stars.title')}
+                        </h3>
+                      </div>
+                      <p className="editorial-text">
+                        {t('work.items.stars.text')}
+                      </p>
+                      <p className="editorial-caption">
+                        {t('work.items.stars.caption')}
+                      </p>
+                      <div className="editorial-actions">
+                        <a
+                          href={TAKT_TG_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-primary editorial-btn"
+                        >
+                          {t('work.items.stars.tgLabel')}
+                          {newTabNotice}
+                        </a>
+                        <a
+                          href={TAKT_WEB_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-ghost editorial-btn"
+                        >
+                          {t('work.items.stars.webLabel')}
+                          {newTabNotice}
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="editorial-split-media">
+                      <div
+                        id="case2-demo-panel"
+                        role="tabpanel"
+                        aria-labelledby={`case2-demo-tab-${activeCase2Demo.id}`}
+                        className="demo-phone-panel"
+                      >
+                        <PhoneVideoFrame
+                          videoSrc={activeCase2Demo.videoSrc}
+                          posterSrc={activeCase2Demo.posterSrc}
+                          ariaLabel={t(
+                            `work.items.stars.demos.tabs.${activeCase2Demo.id}.ariaLabel`
+                          )}
+                          playLabel={t('work.items.stars.demos.playAria')}
+                          pauseLabel={t('work.items.stars.demos.pauseAria')}
+                          caption={t(
+                            `work.items.stars.demos.tabs.${activeCase2Demo.id}.ariaLabel`
+                          )}
+                          aspectRatio="9 / 19"
+                        />
+                      </div>
+
+                      <div
+                        className="demo-switcher"
+                        role="tablist"
+                        aria-label={t('work.items.stars.demos.switcherAria')}
+                        onKeyDown={(e) =>
+                          handleTabListKeyDown(
+                            e,
+                            case2DemoIdx,
+                            CASE2_DEMOS.length,
+                            (nextIdx) => setCase2DemoIdx(nextIdx)
+                          )
+                        }
+                      >
+                        {CASE2_DEMOS.map((demo, idx) => {
+                          const isActive = case2DemoIdx === idx;
+                          return (
+                            <button
+                              key={demo.id}
+                              id={`case2-demo-tab-${demo.id}`}
+                              type="button"
+                              role="tab"
+                              tabIndex={isActive ? 0 : -1}
+                              aria-selected={isActive}
+                              aria-controls="case2-demo-panel"
+                              className={`demo-tab-btn${
+                                isActive ? ' is-active' : ''
+                              }`}
+                              onClick={() => setCase2DemoIdx(idx)}
+                            >
+                              {t(`work.items.stars.demos.tabs.${demo.id}.label`)}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -909,14 +1108,32 @@ export default function App() {
 
             <div className="order-panel">
               <h2 className="section-title">{t('configurator.title')}</h2>
-              <p
-                className="order-price"
-                id="configurator-timeline"
-                aria-live="polite"
-                aria-atomic="true"
-              >
-                {formattedTimeline}
-              </p>
+              <div className="order-price-stack" id="configurator-timeline">
+                <span
+                  className="visually-hidden"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  {formattedTimeline}
+                </span>
+                {TRACK_OPTIONS.flatMap((opt) =>
+                  (['module', 'turnkey'] as const).map((sc) => {
+                    const isActive = track === opt.id && scope === sc;
+                    return (
+                      <span
+                        key={`${opt.id}-${sc}`}
+                        aria-hidden={!isActive}
+                        inert={!isActive}
+                        className={`order-price order-price-item${
+                          isActive ? ' is-active' : ''
+                        }`}
+                      >
+                        {t(`configurator.timelines.${opt.id}.${sc}`)}
+                      </span>
+                    );
+                  })
+                )}
+              </div>
 
               <div className="config-group">
                 <span className="config-label" id="configurator-track-label">
@@ -966,7 +1183,24 @@ export default function App() {
                     aria-pressed={scope === 'module'}
                     onClick={() => setScope('module')}
                   >
-                    {scopeOptionOneLabel}
+                    <span className="pill-label-stack">
+                      <span
+                        aria-hidden={isOutsourceTrack}
+                        className={`pill-label-item${
+                          !isOutsourceTrack ? ' is-active' : ''
+                        }`}
+                      >
+                        {t('configurator.scopes.module')}
+                      </span>
+                      <span
+                        aria-hidden={!isOutsourceTrack}
+                        className={`pill-label-item${
+                          isOutsourceTrack ? ' is-active' : ''
+                        }`}
+                      >
+                        {t('configurator.scopes.outsourceModule')}
+                      </span>
+                    </span>
                   </button>
                   <button
                     type="button"
@@ -976,27 +1210,72 @@ export default function App() {
                     aria-pressed={scope === 'turnkey'}
                     onClick={() => setScope('turnkey')}
                   >
-                    {scopeOptionTwoLabel}
+                    <span className="pill-label-stack">
+                      <span
+                        aria-hidden={isOutsourceTrack}
+                        className={`pill-label-item${
+                          !isOutsourceTrack ? ' is-active' : ''
+                        }`}
+                      >
+                        {t('configurator.scopes.turnkey')}
+                      </span>
+                      <span
+                        aria-hidden={!isOutsourceTrack}
+                        className={`pill-label-item${
+                          isOutsourceTrack ? ' is-active' : ''
+                        }`}
+                      >
+                        {t('configurator.scopes.sprint')}
+                      </span>
+                    </span>
                   </button>
                 </div>
               </div>
 
               <div className="spec-list">
-                <div className="spec-row">
-                  <span className="spec-key">
-                    {t(`configurator.trackSpecs.${track}.resultKey`)}
-                  </span>
-                  <span className="spec-val">
-                    {t(`configurator.trackSpecs.${track}.resultVal`)}
-                  </span>
+                <div className="spec-row spec-row-stack">
+                  {TRACK_OPTIONS.map((opt) => {
+                    const isActive = track === opt.id;
+                    return (
+                      <div
+                        key={opt.id}
+                        aria-hidden={!isActive}
+                        inert={!isActive}
+                        className={`spec-row-variant${
+                          isActive ? ' is-active' : ''
+                        }`}
+                      >
+                        <span className="spec-key">
+                          {t(`configurator.trackSpecs.${opt.id}.resultKey`)}
+                        </span>
+                        <span className="spec-val">
+                          {t(`configurator.trackSpecs.${opt.id}.resultVal`)}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
-                <div className="spec-row">
-                  <span className="spec-key">
-                    {t(`configurator.trackSpecs.${track}.stackKey`)}
-                  </span>
-                  <span className="spec-val">
-                    {t(`configurator.trackSpecs.${track}.stackVal`)}
-                  </span>
+                <div className="spec-row spec-row-stack">
+                  {TRACK_OPTIONS.map((opt) => {
+                    const isActive = track === opt.id;
+                    return (
+                      <div
+                        key={opt.id}
+                        aria-hidden={!isActive}
+                        inert={!isActive}
+                        className={`spec-row-variant${
+                          isActive ? ' is-active' : ''
+                        }`}
+                      >
+                        <span className="spec-key">
+                          {t(`configurator.trackSpecs.${opt.id}.stackKey`)}
+                        </span>
+                        <span className="spec-val">
+                          {t(`configurator.trackSpecs.${opt.id}.stackVal`)}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
                 <div className="spec-row">
                   <span className="spec-key">

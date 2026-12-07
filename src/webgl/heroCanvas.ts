@@ -144,9 +144,10 @@ export function initHeroCanvas(canvas: HTMLCanvasElement | null): () => void {
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const start = performance.now();
+  let isVisible = true;
 
   const render = (now: number) => {
-    resize();
+    rafId = 0;
     mouseX += (targetX - mouseX) * 0.08;
     mouseY += (targetY - mouseY) * 0.08;
 
@@ -167,13 +168,32 @@ export function initHeroCanvas(canvas: HTMLCanvasElement | null): () => void {
 
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-    if (!prefersReduced) {
+    if (!prefersReduced && isVisible && !document.hidden) {
       rafId = requestAnimationFrame(render);
     }
   };
 
+  const scheduleRender = () => {
+    if (prefersReduced || !isVisible || document.hidden || rafId !== 0) return;
+    rafId = requestAnimationFrame(render);
+  };
+
   let themeObserver: MutationObserver | null = null;
-  const onReducedResize = () => render(performance.now());
+  let visibilityObserver: IntersectionObserver | null = null;
+  const onReducedResize = () => {
+    resize();
+    render(performance.now());
+  };
+  const onVisibilityChange = () => {
+    if (document.hidden) {
+      if (rafId !== 0) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    } else {
+      scheduleRender();
+    }
+  };
 
   if (prefersReduced) {
     window.addEventListener('resize', onReducedResize, { passive: true });
@@ -185,17 +205,37 @@ export function initHeroCanvas(canvas: HTMLCanvasElement | null): () => void {
   } else {
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    if (typeof IntersectionObserver !== 'undefined') {
+      visibilityObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          isVisible = entry.isIntersecting;
+          if (isVisible && !document.hidden) {
+            scheduleRender();
+          } else if (!isVisible && rafId !== 0) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        },
+        { threshold: 0 }
+      );
+      visibilityObserver.observe(canvas);
+    }
   }
 
   resize();
   rafId = requestAnimationFrame(render);
 
   return () => {
-    cancelAnimationFrame(rafId);
+    if (rafId !== 0) cancelAnimationFrame(rafId);
     window.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('resize', resize);
     window.removeEventListener('resize', onReducedResize);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
     themeObserver?.disconnect();
+    visibilityObserver?.disconnect();
     gl.deleteBuffer(buf);
     gl.deleteShader(vs);
     gl.deleteShader(fs);
